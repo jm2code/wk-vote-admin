@@ -1,10 +1,10 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
-yarn create next-app cctv-admin
+yarn create next-app vote-admin
 cd cctv-admin
-https://jmcrazyup@github.com/crazyupinc/archib-cctv-admin.git
-https://hooksms-web.vercel.app/
+https://jmcrazyup@github.com/crazyupinc/wk-vote-admin.git
+https://vercel.com/crazyup/wk-vote-admin
 First, run the development server:
 
 First, run the development server:
