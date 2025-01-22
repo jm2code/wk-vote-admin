@@ -41,14 +41,14 @@ export const ToolBox = () => {
                                 width: '150px', 
                             }}
                         >
-                            관리자 추가
+                            투표 추가
                         </Button>
                     </Link>
                 </Stack>
 
                 <CuSearchBox
                     searchWord={qp.attrs.searchWord}
-                    placeholder="관리자 검색"
+                    placeholder="투표 검색"
                     onChanged={(value) => {
                         if (!value) {
                             delete qp.attrs.searchWord;

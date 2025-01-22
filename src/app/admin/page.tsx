@@ -19,25 +19,25 @@ export default function Page() {
   } = useMe();
 
   React.useEffect(() => {
-    // if (!me) {
-    //   if (!ApiService.inst.access_token) {
-    //     router.replace(MenuConfig.Cfg.login.path);
-    //     return;
-    //   }
-    //   loadMe();
-    //   return;
-    // }
+    if (!me) {
+      if (!ApiService.inst.access_token) {
+        router.replace(MenuConfig.Cfg.login.path);
+        return;
+      }
+      loadMe();
+      return;
+    }
     // console.log(TAG, 'userLevel=', me?.attrs?.userLevel);
     switch (me?.userLevel) {
       case UserModel.UserLevel.system:
       case UserModel.UserLevel.admin:
         {
-          router.replace(`${MenuConfig.Cfg.dashboard.path}`);
+          router.replace(`${MenuConfig.Cfg.votes.path}`);
           return;
         }
     }
-    // router.replace(`${MenuConfig.Cfg.login.path}`);
-    router.replace(`${MenuConfig.Cfg.votes.path}`);
+    router.replace(`${MenuConfig.Cfg.login.path}`);
+    // router.replace(`${MenuConfig.Cfg.votes.path}`);
   }, [me]);
 
   return (
