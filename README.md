@@ -5,6 +5,7 @@ yarn create next-app vote-admin
 cd cctv-admin
 https://jmcrazyup@github.com/crazyupinc/wk-vote-admin.git
 https://vercel.com/crazyup/wk-vote-admin
+https://drive.google.com/drive/u/0/folders/14v8LvWY9vP4e0zNeshy1ijZO0ugZKWep
 First, run the development server:
 
 First, run the development server:

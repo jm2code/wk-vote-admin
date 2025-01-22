@@ -43,124 +43,16 @@ export default class MenuConfig {
                 }
             },
         },
-        sites: {
-            title: '현장 관리',
-            path: '/admin/pages/sites',
-            icon: <DomainIcon />,
-            children: {
-                add: {
-                    title: '새 현장 등록',
-                },
-                detail: {
-                    title: '현장 관리',
-                    path: '/admin/pages/sites/detail',
-                    children: {
-                        info: {
-                            title: '현장 정보',
-                            key: 'info',
-                        },
-                        cctv: {
-                            title: 'CCTV 관리',
-                            key: 'cctv',
-                            children: {
-                                add: {
-                                    title: 'CCTV 추가',
-                                },
-                                edit: {
-                                    title: 'CCTV 정보',
-                                },
-                            }
-                        },
-                        timelapse: {
-                            title: '타임랩스 영상 관리',
-                            key: 'timelapse',
-                            children: {
-                                add: {
-                                    title: '타임랩스 영상 추가',
-                                },
-                                edit: {
-                                    title: '타임랩스 영상 정보',
-                                },
-                            }
-                        },
-                        inspection: {
-                            title: '현장 실사 영상 관리',
-                            key: 'inspection',
-                            children: {
-                                add: {
-                                    title: '실사 영상 추가',
-                                },
-                                edit: {
-                                    title: '실사 영상 정보',
-                                },
-                            }
-                        },
-                        supervision: {
-                            title: '감리 검측 영상 관리',
-                            key: 'supervision',
-                            children: {
-                                add: {
-                                    title: '감리 검측 영상 추가',
-                                },
-                                edit: {
-                                    title: '영상 정보',
-                                },
-                            }
-                        },
-                        photos: {
-                            title: '현장 사진 갤러리',
-                            key: 'photos',
-                            children: {
-                                add: {
-                                    title: '현장 사진 추가',
-                                },
-                                edit: {
-                                    title: '현장 사진 정보',
-                                },
-                            }
-                        },
-                        daily: {
-                            title: '작업일보 관리',
-                            key: 'daily',
-                        },
-                        report: {
-                            // https://crazyup.monday.com/boards/7722160581/pulses/8166268228
-                            title: '기성실사 보고서 관리',
-                            key: 'report',
-                            children: {
-                                add: {
-                                    title: '문서 등록',
-                                },
-                            }
-                        },
-                        documents: {
-                            title: '시공사 서류 관리',
-                            key: 'documents',
-                            children: {
-                                add: {
-                                    title: '문서 등록',
-                                },
-                                edit: {
-                                    title: '자료실 문서 정보',
-                                },
-                            }
-                        },
-                    },
-                },
-            },
-        },
-        cctvs: {
-            title: 'CCTV 관리',
-            path: '/admin/pages/cctvs',
-            icon: <LiveTvIcon />,
-        },
-        documents: {
-            title: '공통 자료실',
-            path: '/admin/pages/documents',
+        system: {
+            title: '시스템 관리',
+            path: '/admin/pages/system',
             icon: <ArticleIcon />,
             children: {
-                add: {
-                    title: '문서 등록',
+                category: {
+                    title: '카테고리 관리',
+                },
+                searchWords: {
+                    title: '연관 검색어 관리',
                 },
             }
         },
@@ -169,7 +61,10 @@ export default class MenuConfig {
 
     static getMenus = (userLevel?: string) => {
         return [
+            MenuConfig.Cfg.dashboard,
             MenuConfig.Cfg.votes,
+            MenuConfig.Cfg.users,
+            MenuConfig.Cfg.system,
         ];
         // switch (userLevel) {            
         //     case UserModel.UserLevel.system:
