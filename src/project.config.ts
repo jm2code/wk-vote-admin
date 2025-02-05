@@ -14,7 +14,7 @@ export default class ProjectConfig {
         clientKey: `${ProjectConfig.project}-${ProjectConfig.clientType}`,
         apiKey: '44HQGFWh2M',
         apiUrl: `https://vote.crazyupinc.com/vote`,
-        // apiUrl: `http://localhost:12289/vote`,
+        // apiUrl: `http://localhost:12419/vote`,
         // apiNext: `/api/web`,
         // wsServerUrl: `ws://192.168.1.104:12288`,
     };

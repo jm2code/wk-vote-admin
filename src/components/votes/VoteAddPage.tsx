@@ -11,7 +11,7 @@ import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import { VoteTitle } from './forms/VoteTitle';
 import { useStepperVote } from './forms/useStepperVote';
-import { Stack } from '@mui/material';
+import { Container, Stack } from '@mui/material';
 import { VoteContent } from './forms/VoteContent';
 import { VoteTags } from './forms/VoteTags';
 import { VoteAddSteps } from './forms/VoteAddSteps';
@@ -28,7 +28,7 @@ export const VoteAddPage = () => {
 
 
   return (
-    <Box sx={{ maxWidth: 800 }}>
+    <Container>
       <Stepper activeStep={activeStep} orientation="vertical">
         {VoteAddSteps.steps.map((step, index) => (
           <Step key={step.label}>
@@ -82,6 +82,6 @@ export const VoteAddPage = () => {
           </Button>
         </Paper>
       )}
-    </Box>
+    </Container>
   );
 };

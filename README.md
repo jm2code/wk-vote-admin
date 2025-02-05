@@ -6,6 +6,7 @@ cd cctv-admin
 https://jmcrazyup@github.com/crazyupinc/wk-vote-admin.git
 https://vercel.com/crazyup/wk-vote-admin
 https://drive.google.com/drive/u/0/folders/14v8LvWY9vP4e0zNeshy1ijZO0ugZKWep
+https://notebooklm.google.com/notebook/c86b3250-952f-4e58-afc5-dcf5de7e53f5
 First, run the development server:
 
 First, run the development server:

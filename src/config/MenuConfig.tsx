@@ -56,6 +56,10 @@ export default class MenuConfig {
                 },
             }
         },
+        requirement: {
+            title: 'Requirement',
+            path: '/admin/pages/requirement',
+        },
     }
 
 

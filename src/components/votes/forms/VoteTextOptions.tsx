@@ -19,6 +19,7 @@ import {
 import { PhotoCamera, Preview } from "@mui/icons-material";
 import { styled } from "@mui/system";
 import React from "react";
+import { TipTapEditor } from "@/components/editor/TipTapEditor";
 
 const VisuallyHiddenInput = styled("input")`
   clip: rect(0 0 0 0);
@@ -53,7 +54,10 @@ export const VoteTextOptions = () => {
                     }}
                 >
                     <CardContent>
-                        <Typography variant="h6" gutterBottom>
+                        <TipTapEditor 
+                        title={`옵션 ${index + 1}`}
+                        />
+                        {/* <Typography variant="h6" gutterBottom>
                             옵션 {index + 1}
                         </Typography>
                         <Box
@@ -67,7 +71,7 @@ export const VoteTextOptions = () => {
                                 width: "100%",
                             }}
                         >
-                        </Box>
+                        </Box> */}
                     </CardContent>
                 </Card>
             ))}
