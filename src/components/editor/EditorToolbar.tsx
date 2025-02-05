@@ -25,7 +25,7 @@ export const EditorToolbar = () => {
       if (!editor) {
         return null;
       }
-      
+
     return (
         <Box sx={{ maxWidth: "800px", mx: "auto", mt: 4, p: 2, border: "1px solid #ccc", borderRadius: 2 }}>
         <Typography variant="h6" gutterBottom>
@@ -58,9 +58,9 @@ export const EditorToolbar = () => {
           <Select
             size="small"
             defaultValue=""
-            onChange={(e) =>
-              editor.chain().focus().toggleHeading({ level: Number(e.target.value) }).run()
-            }
+            // onChange={(e) =>
+            //   editor.chain().focus().toggleHeading({ level: Number(e.target.value) }).run()
+            // }
             displayEmpty
           >
             <MenuItem value="">Normal</MenuItem>

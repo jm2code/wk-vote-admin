@@ -22,7 +22,7 @@ export default function Page() {
       {/* <QuillEditor /> */}
       {/* <UnderDevelop /> */}
       <Stack spacing={5} direction={'row'}>
-        <TipTapEditor />
+        {/* <TipTapEditor /> */}
         {/* <TipTapEditor />
         <TipTapEditor /> */}
       </Stack>
