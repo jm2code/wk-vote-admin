@@ -26,7 +26,7 @@ export class VoteAddSteps {
         },
         {
             label: '투표 설정',
-            description: `투표 설정`,
+            description: `투표 시작 및 종료 관련 설정을 해주세요`,
             content: VoteSettings,
         },
         {
