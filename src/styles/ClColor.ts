@@ -1,6 +1,6 @@
 
 export const ClColors = {
-    primary: '#0062A9',
+    primary: '#000',
     white: '#ffffff',
     black: '#000000',
     lightGreen: '#51CA97',

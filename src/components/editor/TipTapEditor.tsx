@@ -35,6 +35,10 @@ import {
   FormatSize,
 
 } from "@mui/icons-material";
+import FontFamily from '@tiptap/extension-font-family'
+import { TtFontSize } from "./TtFontSize";
+import { TtColor } from "./TtColor";
+import { TtFontFamily } from "./TtFontFamily";
 
 // 스타일된 컴포넌트 정의
 const MenuContainer = styled(Paper)(({ theme }) => ({
@@ -63,45 +67,9 @@ const MenuContainer = styled(Paper)(({ theme }) => ({
   },
 }));
 
-const ColorButton = styled(IconButton)(({ color }) => ({
-  backgroundColor: color,
-  width: 25,
-  height: 25,
-  margin: 2,
-  "&:hover": {
-    backgroundColor: color,
-    opacity: 0.8,
-  },
-}));
-
-const COLORS = [
-  "#000000",
-  "#FFFFFF",
-  "#FF0000",
-  "#00FF00",
-  "#0000FF",
-  "#FFFF00",
-  "#FF00FF",
-  "#00FFFF",
-  "#FFA500",
-  "#800080",
-];
-
-const FONT_SIZES = [
-  { label: "작게", value: "12px" },
-  { label: "기본", value: "16px" },
-  { label: "크게", value: "20px" },
-  { label: "매우 크게", value: "24px" },
-];
 
 
 export const TipTapEditor = (props: { title: string }) => {
-  // 1. 모든 상태(state) 훅을 최상단에 배치
-  const [colorAnchor, setColorAnchor] = useState<null | HTMLElement>(null);
-  const [fontSizeAnchor, setFontSizeAnchor] = useState<null | HTMLElement>(
-    null
-  );
-  const [colorType, setColorType] = useState("text");
 
   // 2. useEditor 훅 호출
   const editor = useEditor({
@@ -115,20 +83,10 @@ export const TipTapEditor = (props: { title: string }) => {
       }),
       Color,
       Highlight.configure({ multicolor: true }),
+      FontFamily,
     ],
     content: "<p>텍스트를 입력하세요...</p>",
   });
-
-  // 3. useEffect 훅을 다른 훅들 뒤에 배치
-
-  // 4. 일반 함수들은 훅들 다음에 배치
-  const handleColorClick = (event: React.MouseEvent<HTMLElement>) => {
-    setColorAnchor(event.currentTarget);
-  };
-
-  const handleFontSizeClick = (event: React.MouseEvent<HTMLElement>) => {
-    setFontSizeAnchor(event.currentTarget);
-  };
 
 
   if (!editor) {
@@ -196,97 +154,32 @@ export const TipTapEditor = (props: { title: string }) => {
           </IconButton>
         </Tooltip>
 
-        <Tooltip title="글자 크기">
-          <IconButton onClick={handleFontSizeClick}>
-            <FormatSize fontSize="small" />
-          </IconButton>
-        </Tooltip>
+        <TtFontSize
+          onChooseFontSize={(fontSize) => {
+            editor.chain().focus().setFontSize(fontSize).run();
+          }}
+        />
 
-        <Tooltip title="글자 색상">
-          <IconButton
-            onClick={(e) => {
-              handleColorClick(e);
-              setColorType("text");
-            }}
-          >
-            <FormatColorText fontSize="small" />
-          </IconButton>
-        </Tooltip>
+        <TtColor
+          colorType="text"
+          onChooseColor={(color) => {
+            editor.chain().focus().setColor(color).run();
+          }}
+        />
 
-        <Tooltip title="배경 색상">
-          <IconButton
-            onClick={(e) => {
-              handleColorClick(e);
-              setColorType("background");
-            }}
-          >
-            <FormatColorFill fontSize="small" />
-          </IconButton>
-        </Tooltip>
-
+        <TtColor
+          colorType="background"
+          onChooseColor={(color) => {
+            editor.chain().focus().setHighlight({ color }).run();
+          }}
+        />
+        <TtFontFamily 
+          onChooseFontFamily={(fontFamily) => {
+            editor.chain().focus().setFontFamily(fontFamily).run();
+          }}
+        />
       </MenuContainer>
 
-      {/* 색상 선택 팝오버 */}
-      <Popover
-        open={Boolean(colorAnchor)}
-        anchorEl={colorAnchor}
-        onClose={() => setColorAnchor(null)}
-        anchorOrigin={{
-          vertical: "bottom",
-          horizontal: "left",
-        }}
-      >
-        <Box sx={{ p: 1, display: "flex", flexWrap: "wrap", maxWidth: 200 }}>
-          {COLORS.map((color) => (
-            <ColorButton
-              key={color}
-              sx={{
-                backgroundColor: color,
-                border: color === "#FFFFFF" ? "1px solid #ccc" : "none",
-              }}
-              onClick={() => {
-                if (colorType === "text") {
-                  editor.chain().focus().setColor(color).run();
-                } else {
-                  editor.chain().focus().setHighlight({ color }).run();
-                }
-                setColorAnchor(null);
-              }}
-            />
-          ))}
-        </Box>
-      </Popover>
-
-      {/* 글자 크기 선택 팝오버 */}
-      <Popover
-        open={Boolean(fontSizeAnchor)}
-        anchorEl={fontSizeAnchor}
-        onClose={() => setFontSizeAnchor(null)}
-        anchorOrigin={{
-          vertical: "bottom",
-          horizontal: "left",
-        }}
-      >
-        <Stack sx={{ p: 1 }}>
-          {FONT_SIZES.map(({ label, value }) => (
-            <Typography
-              key={value}
-              sx={{
-                px: 2,
-                py: 0.5,
-                cursor: "pointer",
-                "&:hover": { bgcolor: "action.hover" },
-              }}
-              onClick={() => {
-                editor.chain().focus().setFontSize(value).run();
-                setFontSizeAnchor(null);
-              }}
-            >
-              {label}
-            </Typography>
-          ))}
-        </Stack>
-      </Popover>
 
 
       <EditorContent

@@ -148,7 +148,7 @@ export const VoteJoinCount = () => {
                     variant="contained"
                     onClick={handleNext}
                     sx={{ mt: 1, mr: 1 }}
-                    disabled={totals.total === 0}
+                    // disabled={totals.total === 0}
                 >
                     등록
                 </Button>

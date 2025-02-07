@@ -32,6 +32,8 @@ import { VoteModel } from "@/models/vote/VoteModel";
 import { TabContext, TabPanel } from "@mui/lab";
 import { VotePhotoOptions } from "./VotePhotoOptions";
 import { VoteTextOptions } from "./VoteTextOptions";
+import PhotoIcon from '@mui/icons-material/Photo';
+import TextFieldsIcon from '@mui/icons-material/TextFields';
 
 export const VoteContent = () => {
     const {
@@ -51,11 +53,11 @@ export const VoteContent = () => {
                 <Tabs value={value} onChange={handleChange}
                     variant="fullWidth"
                 >
-                    <Tab icon={<PhoneIcon />}
+                    <Tab icon={<PhotoIcon />}
                         iconPosition="start"
                         value={VoteModel.ContentType.photo}
                         label={VoteModel.ContentTypeName.photo} />
-                    <Tab icon={<FavoriteIcon />}
+                    <Tab icon={<TextFieldsIcon />}
                         iconPosition="start"
                         value={VoteModel.ContentType.text}
                         label={VoteModel.ContentTypeName.text} />

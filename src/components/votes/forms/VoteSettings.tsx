@@ -137,7 +137,7 @@ export const VoteSettings = () => {
         >
           <CardContent>
             <Typography component="h2" variant="subtitle2" gutterBottom>
-              {'투표  결과 공개'}
+              {'투표 결과 공개'}
             </Typography>
             <Stack
               direction="column"
@@ -145,12 +145,11 @@ export const VoteSettings = () => {
             >
               <FormControl>
                 <RadioGroup
-                  aria-labelledby="demo-radio-buttons-group-label"
-                  defaultValue="female"
-                  name="radio-buttons-group"
+                  defaultValue="start"
+                  name="resultOpenAt"
                 >
-                  <FormControlLabel value="male" control={<Radio />} label="바로 공개" />
-                  <FormControlLabel value="other" control={<Radio />} label="투표 마감일에 공개" />
+                  <FormControlLabel value="start" control={<Radio />} label="바로 공개" />
+                  <FormControlLabel value="end" control={<Radio />} label="투표 마감일에 공개" />
                 </RadioGroup>
               </FormControl>
             </Stack>
