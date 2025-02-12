@@ -16,7 +16,7 @@ import React from "react";
 
 export const LoginForm = () => {
   //////////
-  const TAG = 'LoginForm';
+  const TAG = "LoginForm";
   //////////
   const [formData, setFormData] = React.useState({ userId: "", passwd: "" });
   const [error, setError] = React.useState({ userId: "", passwd: "" });
@@ -24,25 +24,21 @@ export const LoginForm = () => {
   const [showPw, set_showPw] = React.useState(false);
   const router = useRouter();
   const sb = useSnackbar();
-  const {
-    isLoading,
-    sign_in,
-  } = useMe();
+  const { isLoading, sign_in } = useMe();
 
   const handleSubmit = async (e: any) => {
     const ftag = `handleSubmit(),`;
 
-
     // console.log(ftag, 'authCtx=', authCtx);
     e.preventDefault();
     if (!formData.userId) {
-      setError({ ...error, userId: "아이디를 입력해 주세요" })
-      sb('아이디를 입력해 주세요', 'error');
+      setError({ ...error, userId: "아이디를 입력해 주세요" });
+      sb("아이디를 입력해 주세요", "error");
       return;
     }
     if (!formData.passwd) {
-      setError({ ...error, passwd: "패스워드를 입력해 주세요" })
-      sb('패스워드를 입력해 주세요', 'error');
+      setError({ ...error, passwd: "패스워드를 입력해 주세요" });
+      sb("패스워드를 입력해 주세요", "error");
       return;
     }
     const res = await sign_in(formData.userId, formData.passwd);
@@ -50,29 +46,28 @@ export const LoginForm = () => {
     // console.log(ftag, 'sessionCtx=', );
 
     if (res?.error) {
-      sb(res?.error.message, 'error');
+      sb(res?.error.message, "error");
       // props.onSubmit();
       return;
     }
     if (res && AuthService.inst.me) {
-
       if (AuthService.inst.me.isAdmin) {
         router.replace(`/auth/login/session`);
         // props.onSubmit();
         // console.log(ftag, 'done');
         return;
       }
-      sb(`${formData.userId} 아이디는 관리자 계정이 아닙니다.`, 'error');
+      sb(`${formData.userId} 아이디는 관리자 계정이 아닙니다.`, "error");
     }
-  }
+  };
 
   const onKeyDown = (e) => {
     // console.log(TAG, 'e=', e);
 
     if (e.key === "Enter") {
-      handleSubmit(e)
+      handleSubmit(e);
     }
-  }
+  };
 
   return (
     <div
@@ -81,22 +76,23 @@ export const LoginForm = () => {
         justifyContent: "center",
         alignItems: "center",
         height: "100vh",
-        minWidth: '480px',
-        // backgroundColor: "#F3F8FF",
-        padding: "20px",
+        width: "100%",
+        maxWidth: "100vw",
+        overflow: "auto",
       }}
     >
       <Paper
         style={{
           width: "100%",
-          padding: "20px",
+          maxWidth: "480px",
+          margin: "0 auto",
         }}
         elevation={0}
       >
         <Stack spacing={2}>
           <img
-            src={`/images/logo/archib-logo.png`}
-            alt="아키브 Logo"
+            src={`/images/logo/voti-logo.png`}
+            alt="voti Logo"
             style={{ width: "40%", margin: "30px auto" }}
           />
 
@@ -120,7 +116,7 @@ export const LoginForm = () => {
               }}
               onChange={(e) => {
                 setFormData({ ...formData, userId: e.target.value });
-                setError({ ...error, userId: '' });
+                setError({ ...error, userId: "" });
               }}
             />
           </Box>
@@ -145,7 +141,7 @@ export const LoginForm = () => {
               }}
               onChange={(e) => {
                 setFormData({ ...formData, passwd: e.target.value });
-                setError({ ...error, passwd: '' });
+                setError({ ...error, passwd: "" });
               }}
               onKeyDown={(e) => onKeyDown(e)}
             />
