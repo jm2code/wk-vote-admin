@@ -78,14 +78,15 @@ export const LoginForm = () => {
         height: "100vh",
         width: "100%",
         maxWidth: "100vw",
-        overflow: "auto",
+        overflow: "auto",        
       }}
     >
       <Paper
         style={{
           width: "100%",
-          maxWidth: "480px",
+          maxWidth: "500px",
           margin: "0 auto",
+          padding: '1rem',
         }}
         elevation={0}
       >
