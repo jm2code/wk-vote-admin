@@ -15,6 +15,9 @@ import { Container, Stack } from '@mui/material';
 import { VoteContent } from './forms/VoteContent';
 import { VoteTags } from './forms/VoteTags';
 import { VoteAddSteps } from './forms/VoteAddSteps';
+import { useVote } from '@/hooks/useVote';
+import { VoteModel } from '@/models/vote/VoteModel';
+import { ClLoader } from '../spinner/ClLoader';
 
 
 export const VoteAddPage = () => {
@@ -26,19 +29,32 @@ export const VoteAddPage = () => {
     handleReset,
   } = useStepperVote();
 
+  const {
+    reset,
+    voteModel,
+    setValue,
+  } = useVote();
+
+  React.useEffect(() => {
+    reset();
+    const m = new VoteModel();
+    m.attrs.contentType = VoteModel.ContentType.photo;
+    setValue('voteModel', m);
+    return () => {
+      reset();
+    }
+  }, []);
+
+  if (!voteModel) {
+    return <ClLoader />
+  }
 
   return (
     <Container>
       <Stepper activeStep={activeStep} orientation="vertical">
         {VoteAddSteps.steps.map((step, index) => (
           <Step key={step.label}>
-            <StepLabel
-            // optional={
-            //   index === steps.length - 1 ? (
-            //     <Typography variant="caption">Last step</Typography>
-            //   ) : null
-            // }
-            >
+            <StepLabel>
               {step.label}
             </StepLabel>
 
@@ -53,23 +69,6 @@ export const VoteAddPage = () => {
                   step.content && <step.content />
                 }
               </Stack>
-              {/* <Typography>{step.description}</Typography> */}
-              {/* <Box sx={{ mb: 2 }}>
-                <Button
-                  variant="contained"
-                  onClick={handleNext}
-                  sx={{ mt: 1, mr: 1 }}
-                >
-                  {index === steps.length - 1 ? 'Finish' : 'Continue'}
-                </Button>
-                <Button
-                  disabled={index === 0}
-                  onClick={handleBack}
-                  sx={{ mt: 1, mr: 1 }}
-                >
-                  Back
-                </Button>
-              </Box> */}
             </StepContent>
           </Step>
         ))}

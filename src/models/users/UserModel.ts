@@ -45,6 +45,9 @@ export class UserModel extends BaseModel {
     }
 
     static readonly Label = {
+        authType: '가입유형',
+        gender: '성별',
+        birthYear: '출생년도',
         name: '이름',
         userId: '이메일',
         state: '상태',

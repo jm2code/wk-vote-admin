@@ -34,6 +34,7 @@ import { VotePhotoOptions } from "./VotePhotoOptions";
 import { VoteTextOptions } from "./VoteTextOptions";
 import PhotoIcon from '@mui/icons-material/Photo';
 import TextFieldsIcon from '@mui/icons-material/TextFields';
+import { useVote } from "@/hooks/useVote";
 
 export const VoteContent = () => {
     const {
@@ -42,15 +43,22 @@ export const VoteContent = () => {
         handleBack,
         handleReset,
     } = useStepperVote();
-    const [value, setValue] = React.useState(VoteModel.ContentType.photo);
+
+    const {
+        voteModel,
+        onChanged,
+    } = useVote();
+
+    // const [value, setValue] = React.useState(VoteModel.ContentType.photo);
 
     const handleChange = (event: React.SyntheticEvent, newValue: string) => {
-        setValue(newValue);
+        // setValue(newValue);
+        onChanged('contentType', newValue);
     };
     return (
         <Stack spacing={2}>
-            <TabContext value={value}>
-                <Tabs value={value} onChange={handleChange}
+            <TabContext value={voteModel.attrs.contentType}>
+                <Tabs value={voteModel.attrs.contentType} onChange={handleChange}
                     variant="fullWidth"
                 >
                     <Tab icon={<PhotoIcon />}
