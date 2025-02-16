@@ -1,24 +1,30 @@
 import DateUtil from "@/util/DateUtil";
 import { BaseModel, IBase } from "../base/BaseModel";
-import { IFileResource } from "../base/FileResource";
+import { FileResource, IFileResource } from "../base/FileResource";
 import { UserModel } from "../users/UserModel";
+import { AgeGroupKeys, IAgeGroup } from "./IAgeGroup";
+import { VoteOption } from "./VoteOption";
 
 
 export interface IVoteOpt extends IBase {
     photo?: IFileResource;
-    photoLocal?: any;
     contents?: 'text';
     title?: string;
 }
-
 
 export interface IVote extends IBase {
     title?: string;
     tags?: string[];
     tsVoteEnd?: number;
     tsVoteStart?: number;
+    hasStartAt: 'Y' | 'N';
+    hasEndAt: 'Y' | 'N';
+    hasJoinLimit: 'Y' | 'N';
+    closedByUser?: 'Y' | 'N';
     visible?: 'Y' | 'N';
+    resultOpen?: 'directAt' | 'endAt' | string;
     contentType?: 'photo' | 'text' | string;
+    joinType?: 'public' | 'linkOnly' | string;
     creator?: any;
     data?: any;
 }
@@ -37,14 +43,34 @@ export class VoteModel extends BaseModel {
         text: '글자',
     };
 
+    static readonly JoinTypeName = {
+        public: '전체 공개',
+        linkOnly: '링크로만 참여 가능',
+    };
+
+    static readonly Label = {
+        title: '제목',
+        voteStart: '투표 개시',
+        voteEnd: '투표 마감',
+        contentType: '내용 형식',
+        joinType: '투표 참여 방법',
+        joinCountLimit: '투표 인원 제한',
+        createdTs: '등록일',
+        updatedTs: '수정일',
+        resultOpen: '투표 결과 공개',
+        passwd: '비밀번호',
+    }
+
+
     //////////
     creator: UserModel;
-    opt1: IVoteOpt = {
+    opt1: VoteOption = new VoteOption({
         title: '옵션1',
-    };
-    opt2: IVoteOpt = {
+    });
+    opt2: VoteOption = new VoteOption({
         title: '옵션2',
-    };
+    });
+    joinCountLimit: IAgeGroup;
     //////////
     constructor(
         public attrs: Partial<IVote> = {},
@@ -55,13 +81,69 @@ export class VoteModel extends BaseModel {
         }
         if (attrs.data) {
             if (attrs.data.voteOptions) {
-                this.opt1 = attrs.data.voteOptions.opt1;
-                this.opt2 = attrs.data.voteOptions.opt2;
+                this.opt1 = new VoteOption(attrs.data.voteOptions.opt1);
+                this.opt2 = new VoteOption(attrs.data.voteOptions.opt2);
             }
+            if (attrs.data.joinCountLimit) {
+                this.joinCountLimit = attrs.data.joinCountLimit;
+            }
+        }
+        attrs.tags ||= [];
+        attrs.hasStartAt ||= 'N';
+        attrs.hasEndAt ||= 'N';
+        attrs.closedByUser ||= 'N';
+        attrs.resultOpen ||= 'directAt';
+        attrs.tsVoteStart ||= Date.now();
+        attrs.visible ||= 'Y';
+        attrs.joinType ||= 'public';
+        attrs.hasJoinLimit ||= 'N';
 
+        if (!this.joinCountLimit) {
+            this.joinCountLimit = {};
+            for (const key of AgeGroupKeys) {
+                this.joinCountLimit[key] = {
+                    male: 0,
+                    female: 0,
+                };
+            }
         }
     }
+
     //////////
+
+    hasContent(): boolean {
+        if (!this.attrs.contentType) {
+            return false;
+        }
+        if (this.opt1?.hasContent(this.attrs.contentType) && this.opt2?.hasContent(this.attrs.contentType)) {
+            return true;
+        }
+        return false;
+    }
+
+    checkValid(key: string): boolean {
+        switch (key) {
+            case 'contentType': return this.hasContent();
+            case 'joinCountLimit': {
+                if (this.attrs.hasJoinLimit === 'Y') {
+                    return this.joinCountTotal > 0;
+                }
+                return true;
+            };
+        }
+    }
+
+    get joinCountTotal(): number {
+        if (!this.joinCountLimit) {
+            return 0;
+        }
+        let ret = 0;
+        for (const key of AgeGroupKeys) {
+            ret += this.joinCountLimit[key].female;
+            ret += this.joinCountLimit[key].male;
+        }
+        return ret;
+    }
 
     //////////
     getColumnValue(key: string) {
@@ -72,6 +154,27 @@ export class VoteModel extends BaseModel {
                 return DateUtil.format(this.attrs.updatedTs, 'YYYY-MM-DD HH:mm');
             case 'contentType':
                 return VoteModel.ContentTypeName[this.attrs.contentType];
+            case 'voteStart': {
+                if (this.attrs.hasStartAt === 'Y') {
+                    return DateUtil.format(this.attrs.tsVoteStart, 'YYYY-MM-DD HH:mm');
+                }
+                return '바로 개시';
+            }
+            case 'voteEnd': {
+                if (this.attrs.hasEndAt === 'Y') {
+                    return DateUtil.format(this.attrs.tsVoteEnd, 'YYYY-MM-DD HH:mm');
+                }
+                return '미설정';
+            }
+            case 'joinCountLimit': {
+                if (this.attrs.hasJoinLimit === 'Y') {
+                    return `${this.joinCountTotal}명`;
+                }
+                return '미지정';
+            }
+            case 'joinType': {
+                return VoteModel.JoinTypeName[this.attrs.joinType];
+            }
         }
         return this.attrs[key];
     }

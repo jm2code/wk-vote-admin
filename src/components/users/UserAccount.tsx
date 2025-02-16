@@ -52,22 +52,6 @@ export const UserAccount = () => {
     return (
         <>
             <Card variant="outlined" className="w-full">
-                {
-                    userModel.attrs.state === 'pending' &&
-                    <Fade in={true} timeout={2000}>
-                        <Alert severity="info">
-                            사용자 승인 대기 중입니다.
-                        </Alert>
-                    </Fade>
-                }
-                {
-                    userModel.attrs.state === 'reject' &&
-                    <Fade in={true} timeout={2000}>
-                        <Alert severity="error">
-                            승인을 거절한 계정입니다.
-                        </Alert>
-                    </Fade>
-                }
                 <Box sx={{ p: 2 }}>
                     <Stack
                         direction="row"

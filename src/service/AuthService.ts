@@ -75,7 +75,6 @@ export default class AuthService {
     async sign_up(attr: IUser) {
         const ftag = `sign_up(),`;
         try {
-            attr.state = 'pending';
             attr.userLevel = UserModel.UserLevel.client;
             const res = await ApiService.inst.reqAuthCmd('client_signup', attr);
             // console.log(ftag, 'res=', res);

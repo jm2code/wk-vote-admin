@@ -201,6 +201,14 @@ export default class ApiService {
         body.command = command;
         return await this.reqCmd('folder/cmd', body);
     }
+    async reqTagCmd(command: string, body: any = {}): Promise<any> {
+        body.command = command;
+        return await this.reqCmd('tag/cmd', body);
+    }
+    async reqVoteCmd(command: string, body: any = {}): Promise<any> {
+        body.command = command;
+        return await this.reqCmd('vote/cmd', body);
+    }
     //////////
 
 

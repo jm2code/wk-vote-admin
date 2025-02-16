@@ -10,6 +10,8 @@ import { UserModel } from "@/models/users/UserModel";
 import TwTable from "../table/TwTable";
 import { ClLoader } from "../spinner/ClLoader";
 import TableContainer from "../table/TableContainer";
+import { useVoteList } from "@/hooks/useVoteLis";
+import { VoteModel } from "@/models/vote/VoteModel";
 
 
 export const VoteListPage = () => {
@@ -17,11 +19,11 @@ export const VoteListPage = () => {
     const TAG = 'VoteListPage';
     //////////
     const {
-        userList,
-        user_list,
+        voteList,
+        vote_list,
         isLoading,
         qpResult,
-    } = useUserList();
+    } = useVoteList();
     const router = useRouter();
     const pathname = usePathname();
     const [qp] = useQueryParams();
@@ -30,23 +32,23 @@ export const VoteListPage = () => {
 
     React.useEffect(() => {
         if (qp) {
-            qp.attrs.userLevel = UserModel.UserLevel.admin;
-            user_list(qp);
+            vote_list(qp);
         }
     }, [qp]);
 
     const columns = [
-        new ColumnHeader('name', '이름', 'none'),
-        new ColumnHeader('userId', '이메일', 'none'),
+        new ColumnHeader('title', VoteModel.Label.title, 'none'),
+        new ColumnHeader('contentType', VoteModel.Label.contentType, 'none'),
+        new ColumnHeader('voteStart', VoteModel.Label.voteStart, 'none'),
+        new ColumnHeader('voteEnd', VoteModel.Label.voteEnd, 'none'),
         new ColumnHeader('createdTs', '등록일', 'order_desc'),
-        new ColumnHeader('updatedTs', '수정일', 'none'),
     ]
 
     // if (userList.length === 0) {
     //     <ListEmpty isLoading={isLoading} />
     // }
 
-    const renderItem = (item: UserModel, index: number) => {
+    const renderItem = (item: VoteModel, index: number) => {
         return (
             <tr
                 key={item.attrs.objectId}
@@ -66,7 +68,6 @@ export const VoteListPage = () => {
                         )
                     })
                 }
-
             </tr>
         )
     }
@@ -85,7 +86,7 @@ export const VoteListPage = () => {
                     isLoading={isLoading}
                 >
                     {
-                        userList.map((item, index) => {
+                        voteList.map((item, index) => {
                             return (
                                 renderItem(item, index)
                             )

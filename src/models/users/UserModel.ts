@@ -5,13 +5,14 @@ export interface IUser extends IBase {
     userId?: string;  // email
     passwd?: string;
     name?: string;
+    email?: string;
     userClass?: string;
     userLevel?: string;
     phoneNumber?: string;
-    company?: string;
-    state?: 'active' | 'pending' | 'reject';
-    siteIdxList?: string[];
-    sites?: any[];
+    authType?: string;
+    gender?: 'M' | 'F';  // 성별 정보 추가
+    birthYear?: number;  // 생년 정보 추가
+    data?: any;
 }
 
 export class UserModel extends BaseModel {
@@ -103,15 +104,15 @@ export class UserModel extends BaseModel {
                 return DateUtil.format(this.attrs.createdTs, 'YYYY-MM-DD HH:mm');
             case 'updatedTs':
                 return DateUtil.format(this.attrs.updatedTs, 'YYYY-MM-DD HH:mm');
-            case 'state':
-                switch (this.attrs.state) {
-                    case 'active':
-                        return '승인됨';
-                    case 'pending':
-                        return '승인 대기';
-                    case 'reject':
-                        return '거절됨';
-                }
+            // case 'state':
+            //     switch (this.attrs.state) {
+            //         case 'active':
+            //             return '승인됨';
+            //         case 'pending':
+            //             return '승인 대기';
+            //         case 'reject':
+            //             return '거절됨';
+            //     }
             case 'phoneNumber':
                 if (this.attrs.phoneNumber) {
                     const phone = this.attrs.phoneNumber;
@@ -120,12 +121,21 @@ export class UserModel extends BaseModel {
                 return '';
             case 'displayName':
                 if (this.userLevel === UserModel.UserLevel.admin || this.userLevel === UserModel.UserLevel.system) {
-                    return `(주)아키브`;
+                    return `관리자`;
                 }
                 return this.attrs.name || this.attrs.userId;
         }
         return this.attrs[key];
     }
 
+    static simpleHash(str) {
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+            const char = str.charCodeAt(i);
+            hash = (hash << 5) - hash + char;
+        }
+        // Convert to 32bit unsigned integer in base 36 and pad with "0" to ensure length is 7.
+        return (hash >>> 0).toString(36).padStart(6, '0');
+    };
     //////////
 } // end of class

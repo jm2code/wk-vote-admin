@@ -5,8 +5,11 @@ import { AdminDetailPage } from "@/components/admins/AdminDetailPage";
 import { AdminsPage } from "@/components/admins/AdminsPage";
 import { AdmLayout } from "@/components/layout/AdmLayout";
 import { UnderDevelop } from "@/components/layout/UnderDevelop";
+import { VoteDetailPage } from "@/components/votes/VoteDetailPage";
 import MenuConfig from "@/config/MenuConfig";
 import { useUser } from "@/hooks/useUser";
+import { useVote } from "@/hooks/useVote";
+import { useParams } from "next/navigation";
 import React from "react";
 
 export default function Page() {
@@ -15,20 +18,28 @@ export default function Page() {
   const pageConfig = MenuConfig.Cfg.votes.children.detail;
   const {
     isLoading,
-    userModel,
-  } = useUser();
+    voteModel,
+    vote_get,
+    reset,
+  } = useVote();
 
+  const params = useParams();
+  const voteIdx = Array.isArray(params.voteIdx) ? params.voteIdx[0] : params.voteIdx;
+
+  React.useEffect(() => {
+    // console.log(TAG, 'fetchState=', fetchState);
+    reset();
+    vote_get(voteIdx);
+  }, []);
 
   // console.log(TAG, 'userModel=', userModel);
 
   return (
     <AdmLayout
-      title={userModel ? `${pageConfig.title} - ${userModel?.attrs?.userId || ''}` : `${pageConfig.title} - loading ...`}
+      title={voteModel ? `${pageConfig.title} - ${voteModel?.attrs?.title || ''}` : `${pageConfig.title} - loading ...`}
       isSub
     >
-      <AdminDetailPage />
-      {/* <AdminsPage></AdminsPage> */}
-      {/* <UnderDevelop /> */}
+      <VoteDetailPage />
     </AdmLayout>
   );
 }

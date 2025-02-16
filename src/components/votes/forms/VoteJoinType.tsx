@@ -10,6 +10,7 @@ import {
   FormControlLabel,
   Radio,
   Checkbox,
+  Fade,
 } from "@mui/material";
 import {
   FormControl,
@@ -18,9 +19,15 @@ import {
 } from "@mui/material";
 
 import { useStepperVote } from "./useStepperVote";
+import { useVote } from "@/hooks/useVote";
+import { VoteModel } from "@/models/vote/VoteModel";
 
 
-export const VoteJoinType = () => {
+export const VoteJoinType = (
+  props: {
+    editMode?: boolean,
+  }
+) => {
   const {
     activeStep,
     handleNext,
@@ -28,8 +35,13 @@ export const VoteJoinType = () => {
     handleReset,
   } = useStepperVote();
 
-  const [participationType, setParticipationType] = useState('public');
-  const [password, setPassword] = useState("");
+  const {
+    voteModel,
+    onChanged,
+  } = useVote();
+
+  const [joinType, set_joinType] = useState(voteModel.attrs.joinType);
+  const [visible, set_visible] = useState(voteModel.attrs.joinType);
 
   return (
     <Stack spacing={4}>
@@ -39,20 +51,32 @@ export const VoteJoinType = () => {
             row
             defaultValue="public"
             name="joinType"
-            value={participationType}
-            onChange={(e) => setParticipationType(e.target.value)}
+            value={joinType}
+            onChange={(e) => {
+              voteModel.attrs.joinType = e.target.value;
+              if (voteModel.attrs.joinType === 'linkOnly') {
+                voteModel.attrs.visible = 'N';
+              } else {
+                voteModel.attrs.visible = 'Y';
+              }
+              set_visible(voteModel.attrs.visible);
+              set_joinType(voteModel.attrs.joinType);
+            }}
           >
-            <FormControlLabel value="public" control={<Radio />} label="전체 공개" />
-            <FormControlLabel value="linkOnly" control={<Radio />} label="링크로만 참여 가능" />
+            <FormControlLabel value="public" control={<Radio />} label={VoteModel.JoinTypeName.public} />
+            <FormControlLabel value="linkOnly" control={<Radio />} label={VoteModel.JoinTypeName.linkOnly} />
           </RadioGroup>
         </FormControl>
         {
-          participationType === 'linkOnly' &&
+          joinType === 'linkOnly' &&
           <FormControlLabel
             control={
               <Checkbox
-              // checked={end.type === 'none'}
-              // onChange={toggleEndType} 
+                checked={visible === 'Y'}
+                onChange={(e) => {
+                  voteModel.attrs.visible = e.target.checked ? 'Y' : 'N';
+                  set_visible(voteModel.attrs.visible);
+                }}
               />
             }
             label="투표 목록에 노출"
@@ -63,34 +87,26 @@ export const VoteJoinType = () => {
         }
       </Stack>
 
-      {/* <FormControl fullWidth sx={{ mb: 3 }}>
-        <Select
-          value={participationType}
-          onChange={(e) => setParticipationType(e.target.value as string)}
-          displayEmpty
-        >
-          <MenuItem value="public">전체 공개</MenuItem>
-          <MenuItem value="password">비밀번호 설정</MenuItem>
-          <MenuItem value="link">링크로만 참여 가능</MenuItem>
-        </Select>
-
-      </FormControl> */}
-      <Box sx={{ mb: 2 }}>
-        <Button
-          variant="contained"
-          onClick={handleNext}
-          sx={{ mt: 1, mr: 1 }}
-        >
-          다음
-        </Button>
-        <Button
-          onClick={handleBack}
-          sx={{ mt: 1, mr: 1 }}
-        >
-          뒤로
-        </Button>
-      </Box>
-
+      {
+        !props.editMode &&
+        <Fade in>
+          <Box sx={{ mb: 2 }}>
+            <Button
+              variant="contained"
+              onClick={handleNext}
+              sx={{ mt: 1, mr: 1 }}
+            >
+              다음
+            </Button>
+            <Button
+              onClick={handleBack}
+              sx={{ mt: 1, mr: 1 }}
+            >
+              뒤로
+            </Button>
+          </Box>
+        </Fade>
+      }
     </Stack>
   )
 }

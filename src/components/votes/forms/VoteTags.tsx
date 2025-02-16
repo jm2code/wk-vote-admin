@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import {
     TextField,
     Box,
@@ -14,16 +14,9 @@ import {
 } from "@mui/material";
 
 import { useStepperVote } from "./useStepperVote";
-
-const categories = [
-    "패션",
-    "개인일상",
-    "유머",
-    "물품",
-    "인물",
-    "문화예술스포츠",
-];
-
+import { useTagList } from "@/hooks/useTagList";
+import { useVote } from "@/hooks/useVote";
+import _ from 'lodash';
 
 
 export const VoteTags = () => {
@@ -33,27 +26,44 @@ export const VoteTags = () => {
         handleBack,
         handleReset,
     } = useStepperVote();
-    const [title, setTitle] = useState("");
-    const [tags, setTags] = useState<string[]>([]);
-    const [newTag, setNewTag] = useState("");
+
+    const {
+        tagList,
+        tags_list,
+    } = useTagList();
+
+    const {
+        voteModel,
+        onChanged,
+    } = useVote();
+
+    // const [tags, setTags] = useState<string[]>([]);
+    const [tags, set_tags] = useState(voteModel.attrs.tags);
+    const [newTag, set_newTag] = useState('');
+
+    React.useEffect(() => {
+        tags_list();
+    }, []);
+
+
     const handleAddTag = (tag: string) => {
         if (tag && !tags.includes(tag) && tags.length < 5) {
-            setTags([...tags, tag]);
-            setNewTag("");
+            const m = [...tags, tag];
+            voteModel.attrs.tags = _.uniq(m);
+            set_tags(voteModel.attrs.tags);
+            set_newTag("");
         }
     };
     const handleRemoveTag = (tagToRemove: string) => {
-        setTags(tags.filter((tag) => tag !== tagToRemove));
+        voteModel.attrs.tags = _.uniq(tags.filter((tag) => tag !== tagToRemove));
+        set_tags(voteModel.attrs.tags);
     };
 
     return (
         <Stack spacing={2}>
             <Box sx={{ mb: 3 }}>
-                {/* <Typography variant="h6" gutterBottom>
-                    연관 검색어 (최소 3개)
-                </Typography> */}
                 <Stack direction="row" spacing={1} sx={{ mb: 2 }}>
-                    {categories.map((category) => (
+                    {tagList.map((category) => (
                         <Chip
                             key={category}
                             label={category}
@@ -65,7 +75,7 @@ export const VoteTags = () => {
                 <TextField
                     fullWidth
                     value={newTag}
-                    onChange={(e) => setNewTag(e.target.value)}
+                    onChange={(e) => set_newTag(e.target.value)}
                     onKeyPress={(e) => {
                         if (e.key === "Enter") {
                             handleAddTag(newTag);
@@ -91,6 +101,7 @@ export const VoteTags = () => {
             </Box>
             <Box sx={{ mb: 2 }}>
                 <Button
+                    disabled={tags.length < 3}
                     variant="contained"
                     onClick={handleNext}
                     sx={{ mt: 1, mr: 1 }}

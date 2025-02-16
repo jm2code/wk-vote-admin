@@ -20,28 +20,33 @@ import { PhotoCamera, Preview } from "@mui/icons-material";
 import { styled } from "@mui/system";
 import React from "react";
 import { useVote } from "@/hooks/useVote";
-import { IVoteOpt } from "@/models/vote/VoteModel";
+import { IVoteOpt, VoteModel } from "@/models/vote/VoteModel";
+import { VoteAddSteps } from "./VoteAddSteps";
+import { VoteOption } from "@/models/vote/VoteOption";
+import { FileResource } from "@/models/base/FileResource";
 
 export const VotePhoto = (
     props: {
-        opt: IVoteOpt;
+        opt: VoteOption;
     }
 ) => {
     const TAG = "VotePhoto:";
 
+    const {
+        voteModel,
+        setValue,
+        voteValid,
+    } = useVote();
     const fileInputRef = React.useRef<HTMLInputElement>(null);
-    const [imgSrc, set_imgSrc] = React.useState(props.opt.photoLocal);
+
+    props.opt.frPhoto ||= new FileResource({
+        fileClass: VoteModel.ModelName,
+    });
+    const [imgSrc, set_imgSrc] = React.useState(props.opt.frPhoto.fileLocalSrc || props.opt.frPhoto.fileUrl);
 
     console.log(TAG, { props });
 
-    // const [options, setOptions] = React.useState([
-    //     { type: "image", content: "", text: "" },
-    //     { type: "image", content: "", text: "" },
-    // ]);
-    // const options = [
-    //     voteModel.opt1,
-    //     voteModel.opt2,
-    // ]
+
 
     const handleFileChange = (e) => {
         const ftag = `${TAG}handleFileChange(),`;
@@ -49,8 +54,12 @@ export const VotePhoto = (
         if (e.target.files?.length > 0) {
             const file = e.target.files[0];
             console.log(ftag, { file });
-            props.opt.photoLocal = URL.createObjectURL(file);
-            set_imgSrc(props.opt.photoLocal);
+            props.opt.frPhoto.fileLocal = file;
+            props.opt.frPhoto.fileLocalSrc = URL.createObjectURL(file);
+            set_imgSrc(props.opt.frPhoto.fileLocalSrc);
+            // const hc = voteModel.hasContent();
+            // console.log(ftag, { hc, voteModel });
+            setValue('voteValid', {...voteValid, contentType: voteModel.hasContent()});
         }
     };
 

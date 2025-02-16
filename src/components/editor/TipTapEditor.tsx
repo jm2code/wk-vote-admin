@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useEditor, EditorContent } from "@tiptap/react";
+import { useEditor, EditorContent, Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import TextStyle from "@tiptap/extension-text-style";
 import FontSize from "@tiptap/extension-font-size";
@@ -23,55 +23,31 @@ import {
   Button,
   TextField,
 } from "@mui/material";
-import {
-  FormatBold,
-  FormatItalic,
-  FormatUnderlined,
-  FormatAlignLeft,
-  FormatAlignCenter,
-  FormatAlignRight,
-  FormatColorFill,
-  FormatColorText,
-  FormatSize,
 
-} from "@mui/icons-material";
 import FontFamily from '@tiptap/extension-font-family'
-import { TtFontSize } from "./TtFontSize";
-import { TtColor } from "./TtColor";
-import { TtFontFamily } from "./TtFontFamily";
-
-// 스타일된 컴포넌트 정의
-const MenuContainer = styled(Paper)(({ theme }) => ({
-  padding: theme.spacing(1),
-  backgroundColor: "#A1A1A1",
-  borderRadius: theme.spacing(2),
-  display: "flex",
-  gap: theme.spacing(0.5),
-  position: "sticky",
-  top: theme.spacing(2),
-  zIndex: 1000,
-  marginBottom: theme.spacing(2),
-  boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
-  "& .MuiIconButton-root": {
-    color: "rgba(255, 255, 255, 0.9)",
-    padding: theme.spacing(0.5),
-    transition: "all 0.2s ease",
-    "&:hover": {
-      backgroundColor: "rgba(255, 255, 255, 0.1)",
-      transform: "translateY(-1px)",
-    },
-    "&.active": {
-      backgroundColor: theme.palette.primary.main,
-      color: "#fff",
-    },
-  },
-}));
+import { EditorToolbar } from "./EditorToolbar";
+import { IVoteOpt } from "@/models/vote/VoteModel";
+import { on } from "events";
+import { VoteOption } from "@/models/vote/VoteOption";
 
 
 
-export const TipTapEditor = (props: { title: string }) => {
+export const TipTapEditor = (
+  props: {
+    opt: VoteOption;
+    onChanged: () => void;
+  }) => {
+  const TAG = "TipTapEditor:";
 
-  // 2. useEditor 훅 호출
+  const onUpdate = (arg: any) => {
+    const ftag = `${TAG}onUpdate(),`;
+    console.log(ftag, { arg });
+    console.log(ftag, 'html=', arg.editor.getHTML());
+    props.opt.attrs.contents = arg.editor.getHTML();
+    props.onChanged();
+  }
+
+
   const editor = useEditor({
     extensions: [
       StarterKit,
@@ -85,8 +61,11 @@ export const TipTapEditor = (props: { title: string }) => {
       Highlight.configure({ multicolor: true }),
       FontFamily,
     ],
-    content: "<p>텍스트를 입력하세요...</p>",
+    // content: "<p>텍스트를 입력하세요...</p>",
+    content: props.opt.attrs.contents,
+    onUpdate: onUpdate,
   });
+
 
 
   if (!editor) {
@@ -96,91 +75,12 @@ export const TipTapEditor = (props: { title: string }) => {
   return (
     <Box sx={{ maxWidth: "800px", mx: "auto", mt: 4, position: "relative" }}>
       <Typography variant="h6" gutterBottom>
-        {props.title}
+        {props.opt.title}
       </Typography>
 
-      <MenuContainer elevation={3}>
-        <Tooltip title="굵게">
-          <IconButton
-            className={editor.isActive("bold") ? "active" : ""}
-            onClick={() => editor.chain().focus().toggleBold().run()}
-          >
-            <FormatBold fontSize="small" />
-          </IconButton>
-        </Tooltip>
-
-        <Tooltip title="기울임">
-          <IconButton
-            className={editor.isActive("italic") ? "active" : ""}
-            onClick={() => editor.chain().focus().toggleItalic().run()}
-          >
-            <FormatItalic fontSize="small" />
-          </IconButton>
-        </Tooltip>
-
-        <Tooltip title="밑줄">
-          <IconButton
-            className={editor.isActive("underline") ? "active" : ""}
-            onClick={() => editor.chain().focus().toggleUnderline().run()}
-          >
-            <FormatUnderlined fontSize="small" />
-          </IconButton>
-        </Tooltip>
-
-        <Tooltip title="왼쪽 정렬">
-          <IconButton
-            className={editor.isActive({ textAlign: "left" }) ? "active" : ""}
-            onClick={() => editor.chain().focus().setTextAlign("left").run()}
-          >
-            <FormatAlignLeft fontSize="small" />
-          </IconButton>
-        </Tooltip>
-
-        <Tooltip title="가운데 정렬">
-          <IconButton
-            className={editor.isActive({ textAlign: "center" }) ? "active" : ""}
-            onClick={() => editor.chain().focus().setTextAlign("center").run()}
-          >
-            <FormatAlignCenter fontSize="small" />
-          </IconButton>
-        </Tooltip>
-
-        <Tooltip title="오른쪽 정렬">
-          <IconButton
-            className={editor.isActive({ textAlign: "right" }) ? "active" : ""}
-            onClick={() => editor.chain().focus().setTextAlign("right").run()}
-          >
-            <FormatAlignRight fontSize="small" />
-          </IconButton>
-        </Tooltip>
-
-        <TtFontSize
-          onChooseFontSize={(fontSize) => {
-            editor.chain().focus().setFontSize(fontSize).run();
-          }}
-        />
-
-        <TtColor
-          colorType="text"
-          onChooseColor={(color) => {
-            editor.chain().focus().setColor(color).run();
-          }}
-        />
-
-        <TtColor
-          colorType="background"
-          onChooseColor={(color) => {
-            editor.chain().focus().setHighlight({ color }).run();
-          }}
-        />
-        <TtFontFamily 
-          onChooseFontFamily={(fontFamily) => {
-            editor.chain().focus().setFontFamily(fontFamily).run();
-          }}
-        />
-      </MenuContainer>
-
-
+      <EditorToolbar
+        editor={editor}
+      />
 
       <EditorContent
         editor={editor}

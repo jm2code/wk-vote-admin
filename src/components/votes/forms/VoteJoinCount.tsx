@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
     TextField,
     Box,
@@ -15,9 +15,21 @@ import {
     TableContainer,
     TableHead,
     TableRow,
-    Paper
+    Paper,
+    FormGroup,
+    FormControlLabel,
+    Switch,
+    Zoom,
+    Collapse,
+    Fade
 } from "@mui/material";
 import { useStepperVote } from "./useStepperVote";
+import { JoinCountForm } from "./JoinCountForm";
+import { useVote } from "@/hooks/useVote";
+import { LoadingButton } from "@mui/lab";
+import { useSnackbar } from "@/provider/snackbar.provider";
+import { useRouter } from "next/navigation";
+import MenuConfig from "@/config/MenuConfig";
 
 interface AgeGroupCount {
     male: number;
@@ -25,140 +37,86 @@ interface AgeGroupCount {
     total: number;
 }
 
-interface VoteCountState {
-    [key: string]: AgeGroupCount;
-}
-
-export const VoteJoinCount = () => {
+export const VoteJoinCount = (
+    props: {
+        editMode?: boolean,
+    }
+) => {
+    const TAG = 'VoteJoinCount:';
     const {
-        activeStep,
-        handleNext,
         handleBack,
-        handleReset,
     } = useStepperVote();
 
-    const initialState: VoteCountState = {
-        '10대': { male: 0, female: 0, total: 0 },
-        '20대': { male: 0, female: 0, total: 0 },
-        '30대': { male: 0, female: 0, total: 0 },
-        '40대': { male: 0, female: 0, total: 0 },
-        '50대': { male: 0, female: 0, total: 0 },
-        '60대': { male: 0, female: 0, total: 0 },
-        '70대 이상': { male: 0, female: 0, total: 0 },
-    };
+    const {
+        voteModel,
+        voteValid,
+        setValid,
+        setValue,
+        isLoading,
+        vote_create,
+    } = useVote();
 
-    const [voteCounts, setVoteCounts] = useState<VoteCountState>(initialState);
-    const [totals, setTotals] = useState({ male: 0, female: 0, total: 0 });
+    const [hasJoinLimit, set_hasJoinLimit] = React.useState(voteModel.attrs.hasJoinLimit);
+    const sb = useSnackbar();
+    const router = useRouter();
 
-    // 입력값 변경 핸들러
-    const handleCountChange = (ageGroup: string, gender: 'male' | 'female', value: string) => {
-        const numValue = parseInt(value) || 0;
-        setVoteCounts(prev => {
-            const newGenderValue = {
-                ...prev[ageGroup],
-                [gender]: numValue
-            };
-            return {
-                ...prev,
-                [ageGroup]: {
-                    ...newGenderValue,
-                    total: newGenderValue.male + newGenderValue.female
-                }
-            };
-        });
-    };
 
-    // 합계 계산
-    useEffect(() => {
-        const newTotals = Object.values(voteCounts).reduce(
-            (acc, curr) => ({
-                male: acc.male + curr.male,
-                female: acc.female + curr.female,
-                total: acc.male + acc.female + curr.male + curr.female
-            }),
-            { male: 0, female: 0, total: 0 }
-        );
-        setTotals(newTotals);
-    }, [voteCounts]);
+    const onClickSubmit = async () => {
+        const ftag = `${TAG}onClickSubmit,`;
+        try {
+            console.log(ftag, 'voteModel=', voteModel);
+            const res = await vote_create();
+            if (res) {
+                router.replace(MenuConfig.Cfg.votes.path);
+                sb('투표가 등록되었습니다.', 'success');
+            }
+
+        } catch (err) {
+            console.log(ftag, { err });
+        }
+    }
 
     return (
         <Stack spacing={2}>
-            <Card variant="outlined">
-                <CardContent>
-                    <Stack spacing={2}>
-                        <Typography variant="h5" component="h1">
-                            투표 참여자 설정
-                        </Typography>
-                        <Typography variant="body2" color="text.secondary">
-                            각 연령대별 성별 참여 인원을 입력해주세요.
-                        </Typography>
+            <FormGroup>
+                <FormControlLabel control={<Switch value={hasJoinLimit === 'Y'}
+                    onChange={(e) => {
+                        voteModel.attrs.hasJoinLimit = e.target.checked ? 'Y' : 'N';
+                        set_hasJoinLimit(voteModel.attrs.hasJoinLimit);
+                        setValid('joinCountLimit');
+                    }}
+                />}
+                    label={hasJoinLimit === 'Y' ? '참여 인원 지정' : '지정하지 않음'} />
+            </FormGroup>
 
-                        <TableContainer component={Paper}>
-                            <Table>
-                                <TableHead>
-                                    <TableRow>
-                                        <TableCell>연령대</TableCell>
-                                        <TableCell align="center">남성</TableCell>
-                                        <TableCell align="center">여성</TableCell>
-                                        <TableCell align="center">소계</TableCell>
-                                    </TableRow>
-                                </TableHead>
-                                <TableBody>
-                                    {Object.entries(voteCounts).map(([ageGroup, counts]) => (
-                                        <TableRow key={ageGroup}>
-                                            <TableCell>{ageGroup}</TableCell>
-                                            <TableCell align="center">
-                                                <TextField
-                                                    type="number"
-                                                    size="small"
-                                                    value={counts.male || ''}
-                                                    onChange={(e) => handleCountChange(ageGroup, 'male', e.target.value)}
-                                                    inputProps={{ min: 0 }}
-                                                />
-                                            </TableCell>
-                                            <TableCell align="center">
-                                                <TextField
-                                                    type="number"
-                                                    size="small"
-                                                    value={counts.female || ''}
-                                                    onChange={(e) => handleCountChange(ageGroup, 'female', e.target.value)}
-                                                    inputProps={{ min: 0 }}
-                                                />
-                                            </TableCell>
-                                            <TableCell align="center">
-                                                {counts.total}
-                                            </TableCell>
-                                        </TableRow>
-                                    ))}
-                                    <TableRow sx={{ '& td': { fontWeight: 'bold' } }}>
-                                        <TableCell>총계</TableCell>
-                                        <TableCell align="center">{totals.male}</TableCell>
-                                        <TableCell align="center">{totals.female}</TableCell>
-                                        <TableCell align="center">{totals.total}</TableCell>
-                                    </TableRow>
-                                </TableBody>
-                            </Table>
-                        </TableContainer>
-                    </Stack>
-                </CardContent>
-            </Card>
+            <Collapse in={hasJoinLimit === 'Y'} timeout={hasJoinLimit === 'Y' ? 600 : 300} collapsedSize={0}>
+                <div>
+                    <JoinCountForm />
+                </div>
+            </Collapse>
 
-            <Box sx={{ mb: 2 }}>
-                <Button
-                    variant="contained"
-                    onClick={handleNext}
-                    sx={{ mt: 1, mr: 1 }}
-                    // disabled={totals.total === 0}
-                >
-                    등록
-                </Button>
-                <Button
-                    onClick={handleBack}
-                    sx={{ mt: 1, mr: 1 }}
-                >
-                    뒤로
-                </Button>
-            </Box>
+            {
+                !props.editMode &&
+                <Fade in>
+                    <Box sx={{ mb: 2 }}>
+                        <LoadingButton
+                            variant="contained"
+                            onClick={onClickSubmit}
+                            sx={{ mt: 1, mr: 1 }}
+                            loading={isLoading}
+                            disabled={!voteValid.joinCountLimit}
+                        >
+                            등록
+                        </LoadingButton>
+                        <Button
+                            onClick={handleBack}
+                            sx={{ mt: 1, mr: 1 }}
+                        >
+                            뒤로
+                        </Button>
+                    </Box>
+                </Fade>
+            }
         </Stack>
     )
 }

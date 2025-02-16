@@ -52,6 +52,7 @@ export default class MenuConfig {
                     title: '카테고리 관리',
                 },
                 searchWords: {
+                    key: 'searchWords',
                     title: '연관 검색어 관리',
                 },
             }

@@ -1,3 +1,4 @@
+import { VoteModel } from "@/models/vote/VoteModel";
 import { VoteContent } from "./VoteContent";
 import { VoteJoinCount } from "./VoteJoinCount";
 import { VoteJoinType } from "./VoteJoinType";
@@ -30,13 +31,13 @@ export class VoteAddSteps {
             content: VoteSettings,
         },
         {
-            label: '투표 참여 방법',
+            label: VoteModel.Label.joinType,
             description: `투표 참여 방법`,
             content: VoteJoinType,
         },
         {
-            label: '투표 인원 제한',
-            description: `투표 인원 제한`,
+            label: VoteModel.Label.joinCountLimit,
+            description: `각 연령대별 성별 참여 인원을 지정할 수 있습니다.`,
             content: VoteJoinCount,
         },
     ];

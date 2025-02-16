@@ -13,7 +13,7 @@ export default class ProjectConfig {
         masterKey: 'Ftg7GAh4mp',
         clientKey: `${ProjectConfig.project}-${ProjectConfig.clientType}`,
         apiKey: '44HQGFWh2M',
-        apiUrl: `https://vote.crazyupinc.com/vote`,
+        apiUrl: process.env.NEXT_PUBLIC_API_HOST || `https://vote.crazyupinc.com/vote`,
         // apiUrl: `http://localhost:12419/vote`,
         // apiNext: `/api/web`,
         // wsServerUrl: `ws://192.168.1.104:12288`,

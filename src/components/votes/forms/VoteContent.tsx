@@ -47,6 +47,7 @@ export const VoteContent = () => {
     const {
         voteModel,
         onChanged,
+        voteValid,
     } = useVote();
 
     // const [value, setValue] = React.useState(VoteModel.ContentType.photo);
@@ -86,6 +87,7 @@ export const VoteContent = () => {
                     variant="contained"
                     onClick={handleNext}
                     sx={{ mt: 1, mr: 1 }}
+                    disabled={!voteValid.contentType}
                 >
                     다음
                 </Button>

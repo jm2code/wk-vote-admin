@@ -21,7 +21,7 @@ export default class UserService {
     > {
         const ftag = `user_list(),`;
         try {
-            qp.attrs.pageSize ||= 1000;
+            qp.attrs.pageSize ||= 10;
             const res = await ApiService.inst.reqUserCmd('user_list', qp.qpBody);
             console.log(ftag, 'res=', res);
             if (res.error) {
