@@ -31,17 +31,17 @@ export class CuFileService {
             const formData: FormData = new FormData();
             formData.append('file', file, file.name);
 
-            console.log(ftag, 'file=', file);
+            // console.log(ftag, 'file=', file);
 
             // const url = ApiService.inst.apiUrl + '/' + path;
             const url = ProjectConfig.server_config.apiUrl + '/' + path;
-            console.log(ftag, 'url=', url);
+            // console.log(ftag, 'url=', url);
             const response = await fetch(url, {
                 method: "POST",
                 headers: this.headers,
                 body: formData,
             });
-            console.log(ftag, 'response=', response);
+            // console.log(ftag, 'response=', response);
             const result = await response.json();
             console.log(result);
             return result;

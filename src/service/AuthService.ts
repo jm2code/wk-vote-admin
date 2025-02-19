@@ -141,4 +141,28 @@ export default class AuthService {
             console.log(ftag, "err: ", err);
         }
     }
+
+    async check_auth_exist(
+        userId: string,
+        authType: string,
+    ): Promise<number> {
+        const ftag = `check_auth_exist(),`;
+        try {
+            const res = await ApiService.inst.reqUserCmd('check_auth_exist', {
+                userId: userId,
+                authType: authType,
+            });
+            // console.log(ftag, 'res=', res);
+            if (res.error) {
+                ApiService.inst.notifyError(res);
+                return;
+            }
+            if (res.result) {
+                return res.result.count;
+            }
+            return 0;
+        } catch (err) {
+            console.log(ftag, "err: ", err);
+        }
+    }
 }

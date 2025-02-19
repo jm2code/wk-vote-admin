@@ -1,8 +1,10 @@
 import DateUtil from "@/util/DateUtil";
 import { BaseModel, IBase } from "../base/BaseModel";
+import { FileResource } from "../base/FileResource";
 
 export interface IUser extends IBase {
     userId?: string;  // email
+    nickname?: string;
     passwd?: string;
     name?: string;
     email?: string;
@@ -56,6 +58,7 @@ export class UserModel extends BaseModel {
         updatedTs: '수정일',
         company: '회사명',
         passwd: '비밀번호',
+        nickname: '닉네임',
     }
 
     static readonly Placeholder = {
@@ -82,11 +85,19 @@ export class UserModel extends BaseModel {
     };
 
     //////////
+    photo: FileResource;
     //////////
     constructor(
         public attrs: Partial<IUser> = {},
     ) {
         super(attrs);
+        if (attrs.data) {
+            // console.log('UserModel', 'data=', attrs.data);
+            if (attrs.data.photo) {
+                this.photo = new FileResource(attrs.data.photo);
+                // console.log('UserModel', 'photo=', this.photo);
+            }
+        }
     }
     //////////
 

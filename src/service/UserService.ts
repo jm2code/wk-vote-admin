@@ -139,27 +139,17 @@ export default class UserService {
         }
     }
 
-    async user_part(levels = []): Promise<UserModel[]> {
-        const ftag = `user_part(),`;
+    async user_withdraw(): Promise<any> {
+        const ftag = `user_withdraw(),`;
         try {
-            const res = await ApiService.inst.reqUserCmd('user_part', {
-                levels: levels,
-            });
+            const res = await ApiService.inst.reqUserCmd('user_withdraw');
             // console.log(ftag, 'res=', res);
             if (res.error) {
                 ApiService.inst.notifyError(res);
                 return;
             }
             if (res.result) {
-                const ret: any = {
-                    items: [],
-                };
-                for (const item of res.result) {
-                    const m = new UserModel(item);
-                    ret.items.push(m);
-                }
-                // ret.qp = new QueryParams(res.queryParams);
-                return ret.items;
+                return res;
             }
         } catch (err) {
             console.log(ftag, "err: ", err);

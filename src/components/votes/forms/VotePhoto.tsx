@@ -59,7 +59,7 @@ export const VotePhoto = (
             set_imgSrc(props.opt.frPhoto.fileLocalSrc);
             // const hc = voteModel.hasContent();
             // console.log(ftag, { hc, voteModel });
-            setValue('voteValid', {...voteValid, contentType: voteModel.hasContent()});
+            setValue('voteValid', { ...voteValid, contentType: voteModel.hasContent() });
         }
     };
 
@@ -115,6 +115,17 @@ export const VotePhoto = (
                         </Button>
                     )}
                 </Box>
+                <TextField
+                    fullWidth
+                    label="옵션 문구"
+                    value={props.opt.attrs.text}
+                    onChange={(e) => {
+                        props.opt.attrs.text = e.target.value;
+                    }}
+                    placeholder="예: 오늘 먹고 싶은 음식은?"
+                    sx={{ mb: 3 }}
+                    inputProps={{ maxLength: 30 }}
+                />
             </CardContent>
         </Card>
     );

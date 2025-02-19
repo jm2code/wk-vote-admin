@@ -10,6 +10,7 @@ export interface IVoteOpt extends IBase {
     photo?: IFileResource;
     contents?: 'text';
     title?: string;
+    text?: string;
 }
 
 export interface IVote extends IBase {

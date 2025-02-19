@@ -1,40 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
 import {
-    TextField,
-    Box,
-    Typography,
-    Button,
     Card,
     CardContent,
-    Grid,
-    Switch,
-    FormControlLabel,
-    Chip,
-    InputAdornment,
-    FormControl,
-    Select,
-    MenuItem,
     Stack,
     Paper,
 } from "@mui/material";
-import { PhotoCamera, Preview } from "@mui/icons-material";
-import { styled } from "@mui/system";
-import { useStepperVote } from "./useStepperVote";
 import * as React from 'react';
-import Tabs from '@mui/material/Tabs';
-import Tab from '@mui/material/Tab';
-import PhoneIcon from '@mui/icons-material/Phone';
-import FavoriteIcon from '@mui/icons-material/Favorite';
-import PersonPinIcon from '@mui/icons-material/PersonPin';
 import { VoteModel } from "@/models/vote/VoteModel";
-import { TabContext, TabPanel } from "@mui/lab";
-import { VotePhotoOptions } from "./VotePhotoOptions";
-import { VoteTextOptions } from "./VoteTextOptions";
-import PhotoIcon from '@mui/icons-material/Photo';
-import TextFieldsIcon from '@mui/icons-material/TextFields';
 import { useVote } from "@/hooks/useVote";
 
 export const VoteContentView = () => {
@@ -46,7 +19,7 @@ export const VoteContentView = () => {
     } = useVote();
 
     // const [value, setValue] = React.useState(VoteModel.ContentType.photo);
-    console.log(TAG, 'voteModel=', voteModel);
+    // console.log(TAG, 'voteModel=', voteModel);
 
     const contents = [
         voteModel.opt1,
