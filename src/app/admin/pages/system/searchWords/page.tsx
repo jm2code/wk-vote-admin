@@ -13,6 +13,7 @@ import AddIcon from '@mui/icons-material/Add';
 import { useTagList } from "@/hooks/useTagList";
 import _ from 'lodash';
 import { LoadingButton } from "@mui/lab";
+import { DraggableChip } from "./DraggableChip";
 
 const ListItem = styled('li')(({ theme }) => ({
   margin: theme.spacing(0.5),
@@ -44,6 +45,17 @@ export default function Page() {
     }
   }
 
+  const moveChip = (fromIndex, toIndex) => {
+    const ftag = `${TAG}moveChip(${fromIndex}, ${toIndex}),`;
+
+    console.log(ftag, '=');
+    const updatedList = [...tagList];
+    const [movedItem] = updatedList.splice(fromIndex, 1);
+    updatedList.splice(toIndex, 0, movedItem);
+    setValue('tagList', updatedList);
+    // setTagList(updatedList);
+  };
+
 
   return (
     <Stack spacing={5}>
@@ -59,8 +71,10 @@ export default function Page() {
         }}
         component="ul"
       >
-        {tagList.map((item) => {
-
+        {tagList.map((item, index) => (
+          <DraggableChip key={item} index={index} item={item} moveChip={moveChip} />
+        ))}
+        {/* {tagList.map((item) => {
           return (
             <ListItem key={item}>
               <Chip
@@ -72,7 +86,7 @@ export default function Page() {
               />
             </ListItem>
           );
-        })}
+        })} */}
       </Paper>
 
       <Paper

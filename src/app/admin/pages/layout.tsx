@@ -6,13 +6,9 @@ import { useMe } from "@/hooks/useMe";
 import { Fade } from "@mui/material";
 import React from "react";
 
-// import type { Metadata } from "next";
 
-
-// export const metadata: Metadata = {
-//   title: "관리자",
-//   description: "Clean Matching",
-// };
+import { HTML5Backend } from 'react-dnd-html5-backend';
+import { DndProvider } from 'react-dnd';
 
 export default function RootLayout({
   children,
@@ -39,10 +35,12 @@ export default function RootLayout({
   }
 
   return (
-    <Fade in={true}>
-      <div>
-        {children}
-      </div>
-    </Fade>
+    <DndProvider backend={HTML5Backend}>
+      <Fade in={true}>
+        <div>
+          {children}
+        </div>
+      </Fade>
+    </DndProvider>
   );
 }
