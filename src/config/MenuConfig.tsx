@@ -55,6 +55,10 @@ export default class MenuConfig {
                     key: 'searchWords',
                     title: '연관 검색어 관리',
                 },
+                mt_email_login: {
+                    key: 'mt_email_login',
+                    title: '이메일 로그인 템플릿 설정',
+                },
             }
         },
         requirement: {

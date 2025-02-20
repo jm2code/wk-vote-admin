@@ -20,6 +20,7 @@ export const TabLayout = ({ children }) => {
 
   const items = [
     MenuConfig.Cfg.system.children.searchWords,
+    MenuConfig.Cfg.system.children.mt_email_login,
   ];
 
   const prefix = `${MenuConfig.Cfg.system.path}`;
