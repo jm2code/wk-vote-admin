@@ -1,4 +1,3 @@
-import { Stack } from "@mui/material"
 import Image from "next/image";
 import {
     TextField,
@@ -7,21 +6,11 @@ import {
     Button,
     Card,
     CardContent,
-    Grid,
-    Switch,
-    FormControlLabel,
-    Chip,
-    InputAdornment,
-    FormControl,
-    Select,
-    MenuItem,
 } from "@mui/material";
 import { PhotoCamera, Preview } from "@mui/icons-material";
-import { styled } from "@mui/system";
 import React from "react";
 import { useVote } from "@/hooks/useVote";
 import { IVoteOpt, VoteModel } from "@/models/vote/VoteModel";
-import { VoteAddSteps } from "./VoteAddSteps";
 import { VoteOption } from "@/models/vote/VoteOption";
 import { FileResource } from "@/models/base/FileResource";
 
@@ -43,6 +32,7 @@ export const VotePhoto = (
         fileClass: VoteModel.ModelName,
     });
     const [imgSrc, set_imgSrc] = React.useState(props.opt.frPhoto.fileLocalSrc || props.opt.frPhoto.fileUrl);
+    const [attrs, set_attrs] = React.useState<IVoteOpt>(props.opt.attrs);
 
     console.log(TAG, { props });
 
@@ -72,9 +62,23 @@ export const VotePhoto = (
             }}
         >
             <CardContent>
-                <Typography variant="h6" gutterBottom>
-                    {props.opt.title}
-                </Typography>
+                {/* <Typography variant="h6" gutterBottom>
+                    {props.opt.label}
+                </Typography> */}
+                <TextField
+                    fullWidth
+                    label={props.opt.attrs.label}
+                    value={attrs.title || ''}
+                    onChange={(e) => {
+                        // console.log(TAG, 'attrs=', props.opt.attrs);
+                        props.opt.attrs.title = e.target.value;
+                        set_attrs({ ...attrs, title: e.target.value },);
+                        // console.log(TAG, 'title=', props.opt.attrs.title);
+                    }}
+                    placeholder="예: 오늘 먹고 싶은 음식은?"
+                    sx={{ mb: 3 }}
+                    inputProps={{ maxLength: 30 }}
+                />
                 <Box
                     sx={{
                         height: 200,
@@ -89,7 +93,7 @@ export const VotePhoto = (
                     {imgSrc ? (
                         <Image
                             src={imgSrc}
-                            alt={props.opt.title}
+                            alt={props.opt.label}
                             width={200}
                             height={200}
                             objectFit="cover"
@@ -118,9 +122,10 @@ export const VotePhoto = (
                 <TextField
                     fullWidth
                     label="옵션 문구"
-                    value={props.opt.attrs.text}
+                    value={attrs.text || ''}
                     onChange={(e) => {
                         props.opt.attrs.text = e.target.value;
+                        set_attrs({ ...attrs, text: e.target.value },);
                     }}
                     placeholder="예: 오늘 먹고 싶은 음식은?"
                     sx={{ mb: 3 }}

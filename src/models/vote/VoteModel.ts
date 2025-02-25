@@ -4,11 +4,12 @@ import { FileResource, IFileResource } from "../base/FileResource";
 import { UserModel } from "../users/UserModel";
 import { AgeGroupKeys, IAgeGroup } from "./IAgeGroup";
 import { VoteOption } from "./VoteOption";
-
+import _ from 'lodash';
 
 export interface IVoteOpt extends IBase {
     photo?: IFileResource;
     contents?: 'text';
+    label?: string;
     title?: string;
     text?: string;
 }
@@ -60,16 +61,17 @@ export class VoteModel extends BaseModel {
         updatedTs: '수정일',
         resultOpen: '투표 결과 공개',
         passwd: '비밀번호',
+        visible: '투표 게시',
     }
 
 
     //////////
     creator: UserModel;
     opt1: VoteOption = new VoteOption({
-        title: '옵션1',
+        label: '옵션1',
     });
     opt2: VoteOption = new VoteOption({
-        title: '옵션2',
+        label: '옵션2',
     });
     joinCountLimit: IAgeGroup;
     //////////
@@ -82,8 +84,8 @@ export class VoteModel extends BaseModel {
         }
         if (attrs.data) {
             if (attrs.data.voteOptions) {
-                this.opt1 = new VoteOption(attrs.data.voteOptions.opt1);
-                this.opt2 = new VoteOption(attrs.data.voteOptions.opt2);
+                this.opt1 = new VoteOption(_.clone(attrs.data.voteOptions.opt1));
+                this.opt2 = new VoteOption(_.clone(attrs.data.voteOptions.opt2));
             }
             if (attrs.data.joinCountLimit) {
                 this.joinCountLimit = attrs.data.joinCountLimit;
@@ -175,6 +177,12 @@ export class VoteModel extends BaseModel {
             }
             case 'joinType': {
                 return VoteModel.JoinTypeName[this.attrs.joinType];
+            }
+            case 'visible': {
+                if (this.attrs.visible === 'Y') {
+                    return '투표 목록에 표시';
+                }
+                return '투표 목록에 표시 안함';
             }
         }
         return this.attrs[key];

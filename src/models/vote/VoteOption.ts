@@ -1,11 +1,8 @@
 import DateUtil from "@/util/DateUtil";
 import { BaseModel, IBase } from "../base/BaseModel";
 import { FileResource, IFileResource } from "../base/FileResource";
-import { UserModel } from "../users/UserModel";
-import { AgeGroupKeys, IAgeGroup } from "./IAgeGroup";
 import { IVoteOpt, VoteModel } from "./VoteModel";
-
-
+import _ from "lodash";
 
 export class VoteOption {
 
@@ -16,14 +13,18 @@ export class VoteOption {
         public attrs: Partial<IVoteOpt> = {},
     ) {
         if (attrs.photo) {
-            this.frPhoto = new FileResource(attrs.photo);
+            this.frPhoto = new FileResource(_.clone(attrs.photo));
         }
     }
 
     //////////
 
-    get title(): string {
-        return this.attrs.title;
+    // get title(): string {
+    //     return this.attrs.title;
+    // }
+
+    get label(): string {
+        return this.attrs.label;
     }
 
     hasContent(contentType): boolean {

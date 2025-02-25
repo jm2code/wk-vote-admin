@@ -22,6 +22,7 @@ import { VoteResultEdit } from "./forms/VoteResultEdit";
 import { VoteJoinTypeEdit } from "./forms/VoteJoinTypeEdit";
 import { VoteJoinCountEdit } from "./forms/VoteJoinCountEdit";
 import { VoteRmButton } from "./forms/VoteRmButton";
+import { VoteVisibleEdit } from "./forms/VoteVisibleEdit";
 
 export const VoteDetailPage = () => {
   const TAG = 'VoteDetailPage:';
@@ -62,6 +63,7 @@ export const VoteDetailPage = () => {
           <VoteResultEdit />
           <VoteJoinTypeEdit />
           <VoteJoinCountEdit />
+          <VoteVisibleEdit />
         </Stack>
 
         <Stack

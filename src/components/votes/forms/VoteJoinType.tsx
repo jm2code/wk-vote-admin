@@ -55,9 +55,7 @@ export const VoteJoinType = (
             onChange={(e) => {
               voteModel.attrs.joinType = e.target.value;
               if (voteModel.attrs.joinType === 'linkOnly') {
-                voteModel.attrs.visible = 'N';
-              } else {
-                voteModel.attrs.visible = 'Y';
+                voteModel.attrs.visible ||= 'Y';
               }
               set_visible(voteModel.attrs.visible);
               set_joinType(voteModel.attrs.joinType);
@@ -67,7 +65,7 @@ export const VoteJoinType = (
             <FormControlLabel value="linkOnly" control={<Radio />} label={VoteModel.JoinTypeName.linkOnly} />
           </RadioGroup>
         </FormControl>
-        {
+        {/* {
           joinType === 'linkOnly' &&
           <FormControlLabel
             control={
@@ -84,7 +82,7 @@ export const VoteJoinType = (
               minWidth: '200px',
             }}
           />
-        }
+        } */}
       </Stack>
 
       {

@@ -75,7 +75,7 @@ export const TipTapEditor = (
   return (
     <Box sx={{ maxWidth: "800px", mx: "auto", mt: 4, position: "relative" }}>
       <Typography variant="h6" gutterBottom>
-        {props.opt.title}
+        {props.opt.label}
       </Typography>
 
       <EditorToolbar
