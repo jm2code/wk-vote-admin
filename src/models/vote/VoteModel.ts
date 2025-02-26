@@ -12,6 +12,7 @@ export interface IVoteOpt extends IBase {
     label?: string;
     title?: string;
     text?: string;
+    votedCount?: number;
 }
 
 export interface IVote extends IBase {
@@ -29,6 +30,7 @@ export interface IVote extends IBase {
     joinType?: 'public' | 'linkOnly' | string;
     creator?: any;
     data?: any;
+    me?: 'L' | 'R';
 }
 
 export class VoteModel extends BaseModel {
@@ -86,6 +88,16 @@ export class VoteModel extends BaseModel {
             if (attrs.data.voteOptions) {
                 this.opt1 = new VoteOption(_.clone(attrs.data.voteOptions.opt1));
                 this.opt2 = new VoteOption(_.clone(attrs.data.voteOptions.opt2));
+                this.opt1.voteIdx = this.objectId;
+                this.opt2.voteIdx = this.objectId;
+                if (attrs.me) {
+                    this.opt1.votedByMe = attrs.me === 'L' ? 'Y' : 'N';
+                    this.opt2.votedByMe = attrs.me === 'R' ? 'Y' : 'N';
+                }
+                if (attrs.data.votedCount) {
+                    this.opt1.votedCount = attrs.data.votedCount.opt1 || 0;
+                    this.opt2.votedCount = attrs.data.votedCount.opt2 || 0;
+                }
             }
             if (attrs.data.joinCountLimit) {
                 this.joinCountLimit = attrs.data.joinCountLimit;
@@ -146,6 +158,18 @@ export class VoteModel extends BaseModel {
             ret += this.joinCountLimit[key].male;
         }
         return ret;
+    }
+
+    get viewCount(): number {
+        return this.attrs?.data?.viewCount || 0;
+    }
+
+    get agoStart(): string {
+        if (!this.attrs.tsVoteStart) {
+            return '';
+        }
+        const tp = DateUtil.timePeriod((Date.now() - this.attrs.tsVoteStart) / 1000);
+        return `${tp}`;
     }
 
     //////////

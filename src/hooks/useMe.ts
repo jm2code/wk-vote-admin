@@ -5,6 +5,7 @@ import { create } from 'zustand';
 import _ from 'lodash';
 import { UserModel } from '@/models/users/UserModel';
 import AuthService from '@/service/AuthService';
+import UserService from '@/service/UserService';
 
 //////////
 type Actions = {
@@ -15,16 +16,21 @@ type Actions = {
     sign_up: (user: UserModel) => Promise<any>;
     sign_out: () => Promise<any>;
     loadMe: () => Promise<any>;
+    user_withdraw: () => Promise<any>;
 }
 
 interface State {
     me: UserModel;
     isLoading: boolean;
+    backUrl?: string;
+    loginSt: 'start' | 'ing' | 'done' | 'none';
 }
 
 const initialState: State = {
     me: undefined,
     isLoading: false,
+    backUrl: undefined,
+    loginSt: 'none',
 }
 //////////
 
@@ -101,6 +107,21 @@ export const useMe = create<State & Actions>((set, get) => ({
             set({ isLoading: false });
             console.log(ftag, "err: ", err);
         }
-    }
+    },
+    user_withdraw: async () => {
+        const ftag = `user_withdraw(),`;
+        try {
+            set({ isLoading: true });
+            await UserService.inst.user_withdraw();
+            await AuthService.inst.sign_out();
+            set({
+                me: undefined,
+                isLoading: false,
+            });
+        } catch (err) {
+            set({ isLoading: false });
+            console.log(ftag, "err: ", err);
+        }
+    },
 }));
 //////////

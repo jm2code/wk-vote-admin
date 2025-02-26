@@ -79,11 +79,12 @@ export default class VoteService {
         }
     }
 
-    async vote_get(objectId: string): Promise<VoteModel> {
+    async vote_get(objectId: string, increaseViewCount?: string): Promise<VoteModel> {
         const ftag = `vote_get(${objectId}),`;
         try {
             const res = await ApiService.inst.reqVoteCmd('vote_get', {
                 objectId: objectId,
+                increaseViewCount: increaseViewCount,
             });
             // console.log(ftag, 'res=', res);
             if (res.error) {

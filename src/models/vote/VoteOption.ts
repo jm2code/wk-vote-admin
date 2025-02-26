@@ -7,6 +7,9 @@ import _ from "lodash";
 export class VoteOption {
 
     frPhoto?: FileResource;
+    voteIdx: string;
+    votedByMe?: 'Y' | 'N';
+    votedCount = 0;
 
     //////////
     constructor(

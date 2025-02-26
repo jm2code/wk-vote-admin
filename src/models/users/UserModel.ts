@@ -108,6 +108,13 @@ export class UserModel extends BaseModel {
     get userLevel() {
         return this.attrs?.userLevel;
     }
+
+    get participation(): string[] {
+        if (this.attrs?.data?.voted) {
+            return Object.keys(this.attrs.data.voted);
+        }
+        return [];
+    }
     //////////
     getColumnValue(key: string) {
         switch (key) {

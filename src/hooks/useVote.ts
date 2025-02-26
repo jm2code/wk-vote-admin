@@ -15,7 +15,7 @@ type Actions = {
     setValid: (key: string) => void;
     onChanged: (key: string, value: any) => void;
     vote_create: () => Promise<any>;
-    vote_get: (objectId: string) => Promise<any>;
+    vote_get: (objectId: string, increaseViewCount?: string) => Promise<any>;
     vote_update: (changed: any) => Promise<any>;
     vote_delete: () => Promise<any>;
 }
@@ -124,11 +124,11 @@ export const useVote = create<State & Actions>((set, get) => ({
             console.log(ftag, 'err=', err);
         }
     },
-    vote_get: async (objectId: string) => {
+    vote_get: async (objectId: string, increaseViewCount?: string) => {
         const ftag = `vote_get(),`;
         try {
             set({ isLoading: true });
-            const res = await VoteService.inst.vote_get(objectId);
+            const res = await VoteService.inst.vote_get(objectId, increaseViewCount);
             set({ isLoading: false });
             if (res) {
                 set({

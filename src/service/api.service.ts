@@ -108,7 +108,7 @@ export default class ApiService {
             // console.log(ftag, 'ret=', ret);
             return ret;
         } catch (err: any) {
-            console.error(ftag, 'err=', err);
+            console.log(ftag, 'err=', err);
             // console.error(ftag, 'errno=', err.errno);
             EventService.publish(
                 EventService.Evt.error,
