@@ -1,4 +1,4 @@
-import { Accordion, AccordionDetails, AccordionSummary, Box, Card, Checkbox, Container, Stack, Typography } from "@mui/material"
+import { Accordion, AccordionDetails, AccordionSummary, Box, Button, Card, Checkbox, Container, Stack, Typography } from "@mui/material"
 import { useQueryParams } from "@/hooks/useQueryParams";
 import React from "react";
 import { useUser } from "@/hooks/useUser";
@@ -8,6 +8,8 @@ import Grid from '@mui/material/Grid2';
 import { UserAccount } from "./UserAccount";
 import { ClLoader } from "../spinner/ClLoader";
 import { UserProfile } from "./UserProfile";
+import Link from "next/link";
+import MenuConfig from "@/config/MenuConfig";
 
 
 export const UserDetailPage = () => {
@@ -39,6 +41,8 @@ export const UserDetailPage = () => {
   if (!userModel) {
     return <ClLoader />
   }
+
+  console.log(TAG, { userModel }, userModel.voteCreate);
 
   return (
     <Container maxWidth="md">
@@ -72,13 +76,28 @@ export const UserDetailPage = () => {
 
           </Stack>
         </Grid>
-        {/* <Grid size={{ xs: 12, md: 12, lg: 6 }}>
-          <Stack spacing={2}>
-            <SiteAssign></SiteAssign>
-          </Stack>
-        </Grid> */}
 
         <Grid size={{ xs: 12, md: 12, lg: 6 }}>
+          <Card variant="outlined" className="w-full p-4">
+            {
+              userModel.voteCreate.count > 0 ?
+                <Link href={`${MenuConfig.Cfg.votes.path}?creatorIdx=${userModel.attrs.objectId}`}>
+                  <Button
+                  >
+                    {`등록한 투표 ${userModel.voteCreate.count}건 중에 ${userModel.voteCreate.visible.length}건이 공개되었습니다.`}
+                  </Button>
+                </Link>
+                :
+                <div
+                  style={{
+                    opacity: 0.5,
+                  }}
+                >
+                  등록한 투표가 없습니다.
+                </div>
+            }
+          </Card>
+
         </Grid>
 
         <Grid size={{ xs: 12, md: 12, lg: 6 }}>

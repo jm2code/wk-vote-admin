@@ -41,6 +41,8 @@ export default class QueryParams extends BaseModel {
         'datClass',
         'category',
         'dkCreated',
+        'creatorIdx',
+        'visible',
     ];
 
     addKeys: string[] = [];

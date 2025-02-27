@@ -1,12 +1,13 @@
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { Alert, Card, Divider, Paper, Skeleton, TextField } from '@mui/material';
 import { useUser } from '@/hooks/useUser';
-import PrimaryBtn from '../button/PrimaryBtn';
 import { useSnackbar } from '@/provider/snackbar.provider';
 import { UserModel } from '@/models/users/UserModel';
 import { LoadingButton } from '@mui/lab';
+import Radio from '@mui/material/Radio';
+import RadioGroup from '@mui/material/RadioGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
 
 
 export const UserProfile = () => {
@@ -61,24 +62,34 @@ export const UserProfile = () => {
                     </Stack>
                     <Stack spacing={2}>
                         <Stack spacing={2}>
-                            <TextField id="name"
-                                label={UserModel.Label.name}
+                            <TextField id="nickname"
+                                label={UserModel.Label.nickname}
                                 variant="outlined"
-                                value={userModel?.getColumnValue('name')}
+                                value={userModel?.getColumnValue('nickname')}
                                 className="w-full"
                                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-                                    onChanged('name', event.target.value);
+                                    onChanged('nickname', event.target.value);
                                 }}
                             />
-                            <TextField id="company"
-                                label={UserModel.Label.company}
+                            <TextField id="birthYear"
+                                label={UserModel.Label.birthYear}
                                 variant="outlined"
-                                value={userModel?.getColumnValue('company')}
+                                value={userModel?.getColumnValue('birthYear')}
                                 className="w-full"
                                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-                                    onChanged('company', event.target.value);
+                                    onChanged('birthYear', Number(event.target.value));
                                 }}
                             />
+                            <RadioGroup
+                                row
+                                value={userModel.attrs.gender}
+                                onChange={(e) => {
+                                    onChanged('gender', e.target.value);
+                                }}
+                            >
+                                <FormControlLabel value="F" control={<Radio />} label="여성" />
+                                <FormControlLabel value="M" control={<Radio />} label="남성" />
+                            </RadioGroup>
                         </Stack>
                         <Divider />
                         <Stack direction={'row'} spacing={2}

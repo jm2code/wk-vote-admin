@@ -12,6 +12,7 @@ export interface IVoteOpt extends IBase {
     label?: string;
     title?: string;
     text?: string;
+    background?: string;
     votedCount?: number;
 }
 
@@ -24,7 +25,7 @@ export interface IVote extends IBase {
     hasEndAt: 'Y' | 'N';
     hasJoinLimit: 'Y' | 'N';
     closedByUser?: 'Y' | 'N';
-    visible?: 'Y' | 'N';
+    visible?: 'Y' | 'N' | string;
     resultOpen?: 'directAt' | 'endAt' | string;
     contentType?: 'photo' | 'text' | string;
     joinType?: 'public' | 'linkOnly' | string;
@@ -43,8 +44,8 @@ export class VoteModel extends BaseModel {
     };
 
     static readonly ContentTypeName = {
-        photo: '사진',
-        text: '글자',
+        photo: '이미지',
+        text: '텍스트',
     };
 
     static readonly JoinTypeName = {
@@ -55,6 +56,23 @@ export class VoteModel extends BaseModel {
     static readonly Label = {
         title: '제목',
         voteStart: '투표 개시',
+        voteEnd: '투표 마감',
+        contentType: '내용 형식',
+        joinType: '투표 참여 방법',
+        joinCountLimit: '투표 인원 제한',
+        createdTs: '등록일',
+        updatedTs: '수정일',
+        resultOpen: '투표 결과 공개',
+        passwd: '비밀번호',
+        visible: '투표 게시',
+    }
+
+    static readonly Placeholder = {
+        title: '투표 제목을 입력해 주세요.',
+        content: '투표 내용 작성을 완료해 주세요.',
+        tags: '연관 검색어를 3개 이상 입력해 주세요.',
+        tsVoteStart: '투표 개시 일시를 입력해 주세요.',
+        tsVoteEnd: '투표 마감 일시를 입력해 주세요.',
         voteEnd: '투표 마감',
         contentType: '내용 형식',
         joinType: '투표 참여 방법',
@@ -207,6 +225,26 @@ export class VoteModel extends BaseModel {
                     return '투표 목록에 표시';
                 }
                 return '투표 목록에 표시 안함';
+            }
+            case 'tags': {
+                return this.attrs.tags.join(', ');
+            }
+            case 'duration': {
+                if (this.attrs.hasStartAt !== 'Y' && this.attrs.hasEndAt !== 'Y') {
+                    return '투표 기간 미지정';
+                }
+                let ret = '';
+                if (this.attrs.hasStartAt === 'Y') {
+                    ret += DateUtil.format(this.attrs.tsVoteStart, 'YYYY-MM-DD HH:mm');
+                    ret += ' ~ ';
+                }
+                if (this.attrs.hasEndAt === 'Y') {
+                    if (ret.length === 0) {
+                        ret += ' ~ ';
+                    }
+                    ret += DateUtil.format(this.attrs.tsVoteEnd, 'YYYY-MM-DD HH:mm');
+                }
+                return ret;
             }
         }
         return this.attrs[key];

@@ -19,7 +19,7 @@ export const VotePhoto = (
         opt: VoteOption;
     }
 ) => {
-    const TAG = "VotePhoto:";
+    const TAG = 'VotePhoto:';
 
     const {
         voteModel,

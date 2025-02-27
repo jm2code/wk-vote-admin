@@ -14,6 +14,7 @@ export interface IUser extends IBase {
     authType?: string;
     gender?: 'M' | 'F';  // 성별 정보 추가
     birthYear?: number;  // 생년 정보 추가
+    isTester?: boolean;
     data?: any;
 }
 
@@ -59,6 +60,8 @@ export class UserModel extends BaseModel {
         company: '회사명',
         passwd: '비밀번호',
         nickname: '닉네임',
+        phoneNumber: '전화번호',
+        voteCreateCount: '투표등록',
     }
 
     static readonly Placeholder = {
@@ -115,6 +118,15 @@ export class UserModel extends BaseModel {
         }
         return [];
     }
+
+    get voteCreate() {
+        const ret = this.attrs?.data?.voteCreate || {
+            count: 0,
+            visible: [],
+            invisible: [],
+        };
+        return ret;
+    }
     //////////
     getColumnValue(key: string) {
         switch (key) {
@@ -122,6 +134,8 @@ export class UserModel extends BaseModel {
                 return DateUtil.format(this.attrs.createdTs, 'YYYY-MM-DD HH:mm');
             case 'updatedTs':
                 return DateUtil.format(this.attrs.updatedTs, 'YYYY-MM-DD HH:mm');
+            case 'voteCreateCount':
+                return this.voteCreate.count;
             // case 'state':
             //     switch (this.attrs.state) {
             //         case 'active':
