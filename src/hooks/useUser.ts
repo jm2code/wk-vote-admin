@@ -12,6 +12,7 @@ type Actions = {
     getValue: (key: string) => any;
     reset: () => void;
     user_get: (objectId: string) => void;
+    user_detail: (objectId: string) => void;
     onChanged: (key: string, value: any) => void;
     user_create: (attrs: IUser) => Promise<UserModel>;
     user_update: (attrs: IUser) => Promise<UserModel>;
@@ -55,6 +56,19 @@ export const useUser = create<State & Actions>((set, get) => ({
         });
         const m = await UserService.inst.user_get(objectId);
         // console.log(ftag, 'm=', m);
+        set({
+            userModel: m,
+            isLoading: false,
+        });
+    },
+    user_detail: async (objectId: string) => {
+        const ftag = `user_detail(),`;
+        set(initialState);
+        set({
+            isLoading: true,
+        });
+        const m = await UserService.inst.user_detail(objectId);
+        console.log(ftag, 'm=', m);
         set({
             userModel: m,
             isLoading: false,

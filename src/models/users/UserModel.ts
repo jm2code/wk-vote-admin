@@ -104,6 +104,10 @@ export class UserModel extends BaseModel {
     }
     //////////
 
+    get avatar() {
+        return this.photo?.fileUrl || '/icons/profile.svg';
+    }
+
     get isAdmin() {
         return this.attrs.userLevel === UserModel.UserLevel.admin || this.attrs.userLevel === UserModel.UserLevel.system;
     }

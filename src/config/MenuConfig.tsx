@@ -5,6 +5,7 @@ import PeopleIcon from '@mui/icons-material/People';
 import ArticleIcon from '@mui/icons-material/Article';
 import DomainIcon from '@mui/icons-material/Domain';
 import LiveTvIcon from '@mui/icons-material/LiveTv';
+import ReportIcon from '@mui/icons-material/Report';
 
 export default class MenuConfig {
 
@@ -40,6 +41,17 @@ export default class MenuConfig {
             children: {
                 detail: {
                     title: '사용자 정보',
+                    path: '/admin/pages/users/detail',
+                }
+            },
+        },
+        accuse: {
+            title: '신고 관리',
+            path: '/admin/pages/accuse',
+            icon: <ReportIcon />,
+            children: {
+                detail: {
+                    title: '신고 정보',
                 }
             },
         },
@@ -73,6 +85,7 @@ export default class MenuConfig {
             MenuConfig.Cfg.dashboard,
             MenuConfig.Cfg.votes,
             MenuConfig.Cfg.users,
+            MenuConfig.Cfg.accuse,
             MenuConfig.Cfg.system,
         ];
         // switch (userLevel) {            

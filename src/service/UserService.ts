@@ -112,7 +112,8 @@ export default class UserService {
                 return;
             }
             if (res.result) {
-                return res.result;
+                const m = new UserModel(res.result);
+                return m;
             }
         } catch (err) {
             console.log(ftag, "err: ", err);

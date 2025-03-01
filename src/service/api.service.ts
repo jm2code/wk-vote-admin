@@ -181,13 +181,13 @@ export default class ApiService {
         });
     }
     //////////
-    async reqSiteCmd(command: string, body: any = {}): Promise<any> {
+    async reqCommentCmd(command: string, body: any = {}): Promise<any> {
         body.command = command;
-        return await this.reqCmd('site/cmd', body);
+        return await this.reqCmd('comment/cmd', body);
     }
-    async reqCctvCmd(command: string, body: any = {}): Promise<any> {
+    async reqAccuseCmd(command: string, body: any = {}): Promise<any> {
         body.command = command;
-        return await this.reqCmd('cctv/cmd', body);
+        return await this.reqCmd('accuse/cmd', body);
     }
     async reqCdCmd(command: string, body: any = {}): Promise<any> {
         body.command = command;

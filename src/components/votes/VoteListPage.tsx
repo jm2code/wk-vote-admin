@@ -10,7 +10,7 @@ import { UserModel } from "@/models/users/UserModel";
 import TwTable from "../table/TwTable";
 import { ClLoader } from "../spinner/ClLoader";
 import TableContainer from "../table/TableContainer";
-import { useVoteList } from "@/hooks/useVoteLis";
+import { useVoteList } from "@/hooks/useVoteList";
 import { VoteModel } from "@/models/vote/VoteModel";
 
 
@@ -39,8 +39,11 @@ export const VoteListPage = () => {
     const columns = [
         new ColumnHeader('title', VoteModel.Label.title, 'none'),
         new ColumnHeader('contentType', VoteModel.Label.contentType, 'none'),
+        new ColumnHeader('listOpen', VoteModel.Label.visible, 'none'),
         new ColumnHeader('voteStart', VoteModel.Label.voteStart, 'none'),
         new ColumnHeader('voteEnd', VoteModel.Label.voteEnd, 'none'),
+        new ColumnHeader('votedCount', VoteModel.Label.votedCount,),
+        new ColumnHeader('commentCount', VoteModel.Label.commentCount,),
         new ColumnHeader('createdTs', '등록일', 'order_desc'),
     ]
 
@@ -98,7 +101,7 @@ export const VoteListPage = () => {
     }
 
     return (
-        <Container maxWidth="md">
+        <Container maxWidth="lg">
             <Stack spacing={2}>
                 <ToolBox />
                 {renderBody()}

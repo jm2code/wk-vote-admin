@@ -21,6 +21,7 @@ export interface IVote extends IBase {
     tags?: string[];
     tsVoteEnd?: number;
     tsVoteStart?: number;
+    tsVotedFirst?: number;
     hasStartAt: 'Y' | 'N';
     hasEndAt: 'Y' | 'N';
     hasJoinLimit: 'Y' | 'N';
@@ -64,7 +65,9 @@ export class VoteModel extends BaseModel {
         updatedTs: '수정일',
         resultOpen: '투표 결과 공개',
         passwd: '비밀번호',
-        visible: '투표 게시',
+        visible: '목록에 공개',
+        votedCount: '투표 참여자',
+        commentCount: '댓글수',
     }
 
     static readonly Placeholder = {
@@ -143,6 +146,17 @@ export class VoteModel extends BaseModel {
     }
 
     //////////
+
+    get creatorPhoto(): string {
+        if (this.creator?.photo) {
+            return this.creator.photo.fileUrl;
+        }
+        return '/icons/profile.svg';
+    }
+
+    updatable(): boolean {
+        return this.attrs.data.tsVoteFirst;
+    }
 
     hasContent(): boolean {
         if (!this.attrs.contentType) {
@@ -226,6 +240,12 @@ export class VoteModel extends BaseModel {
                 }
                 return '투표 목록에 표시 안함';
             }
+            case 'listOpen': {
+                if (this.attrs.visible === 'Y') {
+                    return '공개';
+                }
+                return '비공개';
+            }
             case 'tags': {
                 return this.attrs.tags.join(', ');
             }
@@ -245,6 +265,18 @@ export class VoteModel extends BaseModel {
                     ret += DateUtil.format(this.attrs.tsVoteEnd, 'YYYY-MM-DD HH:mm');
                 }
                 return ret;
+            }
+            case 'votedCount': {
+                const l = this.attrs.data?.votedCount?.opt1 || 0;
+                const r = this.attrs.data?.votedCount?.opt2 || 0;
+                const total = l + r;
+                if (total === 0) {
+                    return '';
+                }
+                return `${total}(${l}/${r})`;
+            }
+            case 'commentCount': {
+                return this.attrs.data?.commentCount || 0;
             }
         }
         return this.attrs[key];

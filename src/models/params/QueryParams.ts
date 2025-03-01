@@ -14,6 +14,7 @@ export interface IQueryParams extends IBase {
     modelName?: string;
     order_desc?: string;
     order_asce?: string;
+    status?: string;
 }
 
 export default class QueryParams extends BaseModel {
@@ -43,6 +44,8 @@ export default class QueryParams extends BaseModel {
         'dkCreated',
         'creatorIdx',
         'visible',
+        'modelIdx',
+        'status',
     ];
 
     addKeys: string[] = [];

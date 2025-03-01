@@ -127,6 +127,7 @@ export default class VoteService {
     }> {
         const ftag = `vote_list(),`;
         try {
+            // console.log(ftag, 'qpBody=', qp.qpBody);
             const res = await ApiService.inst.reqVoteCmd('vote_list', qp.qpBody);
             // console.log(ftag, 'res=', res);
             console.log(ftag, 'res=', res);

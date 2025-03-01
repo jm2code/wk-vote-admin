@@ -24,7 +24,6 @@ interface State {
     voteModel: VoteModel;
     isLoading: boolean;
     changed: any;
-    // hasContent: boolean;
     isChanged: boolean;
     voteValid: {
         contentType: boolean;
@@ -36,7 +35,6 @@ const initialState: State = {
     voteModel: undefined,
     isLoading: false,
     changed: {},
-    // hasContent: false,
     isChanged: false,
     voteValid: {
         contentType: false,

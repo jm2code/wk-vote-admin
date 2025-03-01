@@ -24,7 +24,7 @@ export default function Page() {
 
   return (
     <AdmLayout
-      title={userModel ? `${pageConfig.title} - ${userModel?.attrs?.userId || ''}` : `${pageConfig.title} - loading ...`}
+      title={userModel ? `${pageConfig.title} - ${userModel?.attrs?.nickname || ''}` : `${pageConfig.title} - loading ...`}
       isSub
     >
       <UserDetailPage />

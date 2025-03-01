@@ -4,7 +4,7 @@ import { UserModel } from "@/models/users/UserModel";
 export default class TableConfig {
 
     static readonly UserList = [
-        new ColumnHeader('nickname', UserModel.Label.authType, 'none'),
+        new ColumnHeader('nickname', UserModel.Label.nickname, 'none'),
         new ColumnHeader('authType', UserModel.Label.authType, 'none'),
         new ColumnHeader('gender', UserModel.Label.gender, 'none'),
         new ColumnHeader('birthYear', UserModel.Label.birthYear, 'none'),

@@ -25,20 +25,20 @@ export default function Page() {
     user_get,
   } = useUser();
 
-  const params = useParams();
-  const userIdx = Array.isArray(params.userIdx) ? params.userIdx[0] : params.userIdx;
+  // const params = useParams();
+  // const userIdx = Array.isArray(params.userIdx) ? params.userIdx[0] : params.userIdx;
   const DynamicReactJson = dynamic(() => import('react-json-view'), { ssr: false });
 
 
-  React.useEffect(() => {
-    // console.log(TAG, 'fetchState=', fetchState);
-    reset();
-    user_get(userIdx);
-  }, []);
+  // React.useEffect(() => {
+  //   // console.log(TAG, 'fetchState=', fetchState);
+  //   reset();
+  //   user_get(userIdx);
+  // }, []);
 
-  if (!userModel) {
-    return <ClLoader />
-  }
+  // if (!userModel) {
+  //   return <ClLoader />
+  // }
 
   // console.log(TAG, 'userModel=', userModel);
 

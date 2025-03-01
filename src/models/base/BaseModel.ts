@@ -5,6 +5,7 @@ export interface IBase {
     createdTs?: number;
     updatedTs?: number;
     deletedFlag?: string;
+    creatorIdx?: string;
 }
 
 export class BaseModel {
