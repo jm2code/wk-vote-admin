@@ -55,7 +55,7 @@ export const UserAccount = () => {
         return <ClLoader />
     }
 
-    console.log(TAG, {userModel});
+    console.log(TAG, { userModel });
 
     return (
         <>
@@ -92,8 +92,21 @@ export const UserAccount = () => {
                             loading={isLoading}
                             onClick={() => {
                                 const ftag = `${TAG},onClick(),`;
-                                // console.log(ftag, 'postCtx.post=', postCtx.post);
-                                // onClickDelete();
+                                // set_targetRm(userModel);
+                            }}
+                            style={{
+                                minWidth: '150px',
+                            }}
+                        >
+                            계정 중지
+                        </LoadingButton>
+
+                        <LoadingButton
+                            variant='outlined'
+                            color='warning'
+                            loading={isLoading}
+                            onClick={() => {
+                                const ftag = `${TAG},onClick(),`;
                                 set_targetRm(userModel);
                             }}
                             style={{
