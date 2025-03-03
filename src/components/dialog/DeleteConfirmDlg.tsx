@@ -7,6 +7,7 @@ export const DeleteConfirmDlg = (
         target: any;
         title?: string;
         message?: string;
+        rightButtonTitle?: string;
         handleClose: (target?: any) => void;
     }
 ) => {
@@ -49,7 +50,7 @@ export const DeleteConfirmDlg = (
                             props.handleClose(props.target);
                         }}
                     >
-                        삭제
+                        {props.rightButtonTitle || '삭제'}
                     </Button>
                 </DialogActions>
             </Dialog>

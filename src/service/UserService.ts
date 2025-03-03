@@ -65,6 +65,7 @@ export default class UserService {
     async user_update(attrs: IUser): Promise<UserModel> {
         const ftag = `user_update(),`;
         try {
+            console.log(ftag, { attrs });
             const res = await ApiService.inst.reqUserCmd('user_update', attrs);
             // console.log(ftag, 'res=', res);
             if (res.error) {

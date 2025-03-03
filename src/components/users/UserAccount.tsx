@@ -13,6 +13,8 @@ import { LoadingButton } from '@mui/lab';
 import MenuConfig from '@/config/MenuConfig';
 import { UserNickname } from './UserNickname';
 import { ClLoader } from '../spinner/ClLoader';
+import { UserStopButton } from './UserStopButton';
+import { UserResumeButton } from './UserResumeButton';
 // import { UserAcceptButton } from './UserAcceptButton';
 
 
@@ -74,20 +76,14 @@ export const UserAccount = () => {
                             userModel.attrs.state === 'pending' &&
                             <UserAcceptButton />
                         } */}
-                        <LoadingButton
-                            variant='outlined'
-                            color='warning'
-                            loading={isLoading}
-                            onClick={() => {
-                                const ftag = `${TAG},onClick(),`;
-                                // set_targetRm(userModel);
-                            }}
-                            style={{
-                                minWidth: '150px',
-                            }}
-                        >
-                            계정 중지
-                        </LoadingButton>
+                        {
+                            userModel.attrs.state === 'active' &&
+                            <UserStopButton />
+                        }
+                        {
+                            userModel.attrs.state === 'stop' &&
+                            <UserResumeButton />
+                        }
 
                         <LoadingButton
                             variant='outlined'

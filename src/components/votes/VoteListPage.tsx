@@ -3,10 +3,7 @@ import { useQueryParams } from "@/hooks/useQueryParams";
 import React from "react";
 import { ToolBox } from "./ToolBox";
 import { ColumnHeader } from "@/models/ui/ColumnHeader";
-import { useUserList } from "@/hooks/useUserList";
 import { usePathname, useRouter } from "next/navigation";
-import ListEmpty from "../ui/ListEmpty";
-import { UserModel } from "@/models/users/UserModel";
 import TwTable from "../table/TwTable";
 import { ClLoader } from "../spinner/ClLoader";
 import TableContainer from "../table/TableContainer";
@@ -38,6 +35,7 @@ export const VoteListPage = () => {
 
     const columns = [
         new ColumnHeader('title', VoteModel.Label.title, 'none'),
+        new ColumnHeader('displayOrder', VoteModel.Label.displayOrder, 'none'),
         new ColumnHeader('contentType', VoteModel.Label.contentType, 'none'),
         new ColumnHeader('listOpen', VoteModel.Label.visible, 'none'),
         new ColumnHeader('voteStart', VoteModel.Label.voteStart, 'none'),
@@ -65,6 +63,9 @@ export const VoteListPage = () => {
                         return (
                             <td key={column.code}
                                 className={`${TwTable.td}`}
+                                style={{
+                                    maxWidth: '200px',
+                                }}
                             >
                                 {item.getColumnValue(column.code)}
                             </td>

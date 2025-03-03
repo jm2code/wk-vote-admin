@@ -281,7 +281,7 @@ export class VoteModel extends BaseModel {
                 return this.attrs.data?.commentCount || 0;
             }
             case 'displayOrder': {
-                return this.attrs.data?.displayOrder > 0 ? this.attrs.data?.displayOrder : '';
+                return this.attrs.displayOrder > 0 ? this.attrs.displayOrder : '';
             }
         }
         return this.attrs[key];

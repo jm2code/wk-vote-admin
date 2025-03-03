@@ -107,6 +107,7 @@ export const useUser = create<State & Actions>((set, get) => ({
         set({
             isLoading: true,
         });
+        attrs.objectId ||= get().userModel.objectId;
         const m = await UserService.inst.user_update(attrs);
         set({
             userModel: m,

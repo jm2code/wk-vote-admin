@@ -1,4 +1,4 @@
-import { Accordion, AccordionDetails, AccordionSummary, Box, Button, Card, Checkbox, Container, Stack, Typography } from "@mui/material"
+import { Accordion, AccordionDetails, AccordionSummary, Alert, Box, Button, Card, Checkbox, Container, Slide, Stack, Typography } from "@mui/material"
 import { useQueryParams } from "@/hooks/useQueryParams";
 import React from "react";
 import { useUser } from "@/hooks/useUser";
@@ -42,7 +42,18 @@ export const UserDetailPage = () => {
   return (
     <Container maxWidth="md">
 
-      <UserAccount />
+      <Stack spacing={1}>
+        <Slide direction="down" in={userModel.attrs.state === 'stop'}
+          timeout={1000}
+          mountOnEnter unmountOnExit>
+          <Alert severity="error">
+            사용 중지된 계정입니다.
+          </Alert>
+        </Slide>
+
+
+        <UserAccount />
+      </Stack>
 
       <Grid
         container

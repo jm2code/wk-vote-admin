@@ -11,6 +11,7 @@ export interface IUser extends IBase {
     userClass?: string;
     userLevel?: string;
     phoneNumber?: string;
+    state?: string;
     authType?: string;
     gender?: 'M' | 'F';  // 성별 정보 추가
     birthYear?: number;  // 생년 정보 추가
