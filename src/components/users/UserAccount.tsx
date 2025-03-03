@@ -64,18 +64,6 @@ export const UserAccount = () => {
                 <UserNickname
                     userModel={userModel}
                 />
-                {/* <Stack
-                        direction="row"
-                        sx={{ justifyContent: 'space-between', alignItems: 'center' }}
-                    >
-                        <Typography gutterBottom variant="h5" component="div">
-                            {userModel.getColumnValue('userId')}
-                        </Typography>
-                    </Stack>
-                    <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                        {userModel.objectId}
-                    </Typography> */}
-                {/* </Box> */}
                 <Divider />
                 <Box sx={{ p: 2 }} className="flex flex-row justify-between">
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>

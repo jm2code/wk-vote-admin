@@ -23,6 +23,9 @@ import { VoteJoinTypeEdit } from "./forms/VoteJoinTypeEdit";
 import { VoteJoinCountEdit } from "./forms/VoteJoinCountEdit";
 import { VoteRmButton } from "./forms/VoteRmButton";
 import { VoteVisibleEdit } from "./forms/VoteVisibleEdit";
+import { VoteCard } from "./list/VoteCard";
+import { VoteCardLoader } from "./list/VoteCardLoader";
+import { VoteDisplayOrderEdit } from "./forms/VoteDisplayOrderEdit";
 
 export const VoteDetailPage = () => {
   const TAG = 'VoteDetailPage:';
@@ -49,22 +52,67 @@ export const VoteDetailPage = () => {
   // console.log(TAG, { voteModel });
 
   return (
-    <Container maxWidth="sm">
+    <Container maxWidth="lg">
+
+      <Grid
+        container
+        spacing={2}
+        columns={12}
+        sx={{ mb: (theme) => theme.spacing(2) }}
+        className="mt-5"
+      >
+        <Grid size={{ xs: 12, md: 12, lg: 6 }}>
+          <Stack spacing={2}>
+            <Card variant='outlined'>
+              <CardContent>
+                <VoteTitleEdit />
+                <Stack>
+                  <VoteTagsEdit />
+                  <VoteStartEdit />
+                  <VoteEndEdit />
+                  <VoteResultEdit />
+                  <VoteJoinTypeEdit />
+                  <VoteJoinCountEdit />
+                  <VoteVisibleEdit />
+                </Stack>
+              </CardContent>
+            </Card>
+          </Stack>
+        </Grid>
+
+        <Grid size={{ xs: 12, md: 12, lg: 6 }}>
+
+          <Stack spacing={2}>
+            <Card variant='outlined'>
+              <CardContent>
+                {/* <Typography gutterBottom variant="h5" component="div">
+                  투표 내용
+                </Typography> */}
+                <Link href={`${pathname}/content`}
+                  style={{
+                    width: '500px',
+                    minWidth: '400px'
+                  }}
+                >
+                  <VoteCard voteModel={voteModel} />
+                  {/* <VoteContentView /> */}
+                </Link>
+              </CardContent>
+            </Card>
+
+            <VoteDisplayOrderEdit />
+
+          </Stack>
+
+        </Grid>
+
+        <Grid size={{ xs: 12, md: 12, lg: 6 }}>
+        </Grid>
+
+      </Grid>
 
       <Stack spacing={2}>
-        <VoteTitleEdit />
-        <Link href={`${pathname}/content`}>
-          <VoteContentView />
-        </Link>
-        <Stack>
-          <VoteTagsEdit />
-          <VoteStartEdit />
-          <VoteEndEdit />
-          <VoteResultEdit />
-          <VoteJoinTypeEdit />
-          <VoteJoinCountEdit />
-          <VoteVisibleEdit />
-        </Stack>
+
 
         <Stack
           style={{

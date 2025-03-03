@@ -22,6 +22,7 @@ export interface IVote extends IBase {
     tsVoteEnd?: number;
     tsVoteStart?: number;
     tsVotedFirst?: number;
+    displayOrder?: number;
     hasStartAt: 'Y' | 'N';
     hasEndAt: 'Y' | 'N';
     hasJoinLimit: 'Y' | 'N';
@@ -68,6 +69,7 @@ export class VoteModel extends BaseModel {
         visible: '목록에 공개',
         votedCount: '투표 참여자',
         commentCount: '댓글수',
+        displayOrder: '노출 우선순위',
     }
 
     static readonly Placeholder = {
@@ -277,6 +279,9 @@ export class VoteModel extends BaseModel {
             }
             case 'commentCount': {
                 return this.attrs.data?.commentCount || 0;
+            }
+            case 'displayOrder': {
+                return this.attrs.data?.displayOrder > 0 ? this.attrs.data?.displayOrder : '';
             }
         }
         return this.attrs[key];

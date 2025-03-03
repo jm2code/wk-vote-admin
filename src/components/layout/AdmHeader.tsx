@@ -12,6 +12,7 @@ export const AdmHeader = (
 ) => {
     return (
         <>
+            <title>{props.title}</title>
             <CssBaseline />
             <AdmAppBar
                 title={props.title}

@@ -29,7 +29,9 @@ export function VoteCard(props: { voteModel: VoteModel }) {
 
   // console.log(TAG, 'voteModel=', props.voteModel);
   return (
-    <div className="flex w-full max-w-[354px] py-[18px] flex-col items-center gap-[18px]">
+    <div className="flex w-full max-w-[354px] py-[18px] flex-col items-center gap-[18px]"
+
+    >
       <div
         className="flex items-start gap-3 w-full cursor-pointer"
       // onClick={handleCardClick}
@@ -79,7 +81,11 @@ export function VoteCard(props: { voteModel: VoteModel }) {
       </div>
       <Link href={`${MenuConfig.Cfg.votes.children.detail.path}/${props.voteModel.objectId}`}>
         <div className="w-full cursor-pointer" onClick={handleCardClick}>
-          <div className="grid grid-cols-2 gap-4 w-full">
+          <div className="grid grid-cols-2 gap-4 w-full"
+          style={{
+            minWidth: '320px'
+          }}
+          >
             <VoteImageCard
               opt={opt1}
               voteModel={props.voteModel}

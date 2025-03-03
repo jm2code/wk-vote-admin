@@ -1,4 +1,5 @@
 import { UserModel } from "@/models/users/UserModel";
+import { Zoom } from "@mui/material";
 import Image from "next/image"
 
 
@@ -41,6 +42,11 @@ export const UserNickname = (
                             </span>
                         </div>
                     </div>
+                    <Zoom in={props.userModel.attrs.isTester} timeout={500}>
+                        <div>
+                            Test User : {props.userModel.attrs.phoneNumber}
+                        </div>
+                    </Zoom>
                 </div>
             </div>
         </div>
