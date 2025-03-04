@@ -13,7 +13,7 @@ export interface IUser extends IBase {
     phoneNumber?: string;
     state?: string;
     authType?: string;
-    gender?: 'M' | 'F';  // 성별 정보 추가
+    gender?: 'M' | 'F' | string;  // 성별 정보 추가
     birthYear?: number;  // 생년 정보 추가
     isTester?: boolean;
     data?: any;
