@@ -65,23 +65,61 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           DIFF=$(cat /tmp/diff.txt)
+
+          ##################################################
+          ########## gpt-4o ##########
+          # PAYLOAD=$(jq -n \
+          #   --arg model "gpt-4o" \
+          #   --arg system_content "당신은 코드 변경 사항을 검토하여 변경 내용을 요약해야 합니다. 목표는 팀 내 협업을 원활하게 하는 것입니다." \
+          #   --arg user_content   "코드 변경 내용을 300자 이내의 영어로 요약해줘.:\n$DIFF" \
+          #   '{
+          #     model: $model,
+          #     messages: [
+          #       {
+          #         role: "system",
+          #         content: $system_content
+          #       },
+          #       {
+          #         role: "user",
+          #         content: $user_content
+          #       }
+          #     ],
+          #     temperature: 0.5
+          #   }')
+
+          # RESPONSE=$(curl -s https://api.openai.com/v1/chat/completions \
+          #   -H "Content-Type: application/json" \
+          #   -H "Authorization: Bearer $OPENAI_API_KEY" \
+          #   -d "$PAYLOAD")
+
+          # echo "$RESPONSE"
+
+          # if [ "$(echo "$RESPONSE" | jq -r '.error')" != "null" ]; then
+          #   echo "OpenAI API 호출 오류: $(echo "$RESPONSE" | jq -r '.error.message')"
+          #   exit 1
+          # fi
+
+          # SUMMARY=$(echo "$RESPONSE" | jq -r '.choices[0].message.content')
+          # echo "summary<<EOF" >> $GITHUB_OUTPUT
+          # echo "$SUMMARY" >> $GITHUB_OUTPUT
+          # echo "EOF" >> $GITHUB_OUTPUT
+
+          ##################################################
+          ########## o1-mini ##########
+          ########## system 역할 없어야 함
+          ########## 'temperature' does not support 0.5 with this model. Only the default (1) value is supported.
           PAYLOAD=$(jq -n \
-            --arg model "gpt-4o" \
-            --arg system_content "당신은 코드 변경 사항을 검토하여 변경 내용을 요약해야 합니다. 목표는 팀 내 협업을 원활하게 하는 것입니다." \
-            --arg user_content   "코드 변경 내용을 300자 이내의 영어로 요약해줘.:\n$DIFF" \
+            --arg model "o1-mini" \
+            --arg user_content "당신은 코드 변경 사항을 검토하여 변경 내용을 요약해야 합니다. 목표는 팀 내 협업을 원활하게 하는 것입니다.\n\n코드 변경 내용을 300자 이내의 한글로 요약해줘. 한글이 어색하지 않게 잘 다듬어줘.:\n$DIFF" \
             '{
               model: $model,
               messages: [
-                {
-                  role: "system",
-                  content: $system_content
-                },
                 {
                   role: "user",
                   content: $user_content
                 }
               ],
-              temperature: 0.5
+              temperature: 1
             }')
 
           RESPONSE=$(curl -s https://api.openai.com/v1/chat/completions \
