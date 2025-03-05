@@ -32,7 +32,7 @@ export default function Page() {
       case UserModel.UserLevel.system:
       case UserModel.UserLevel.admin:
         {
-          router.replace(`${MenuConfig.Cfg.votes.path}`);
+          router.replace(`${MenuConfig.Cfg.dashboard.path}`);
           return;
         }
     }

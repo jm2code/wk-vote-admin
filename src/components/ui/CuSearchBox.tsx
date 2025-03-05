@@ -50,12 +50,9 @@ export default function CuSearchBox(
                     type="text"
                     value={searchWord}
                     onChange={(e) => {
-                        // props.onChanged(e.target.value)
                         setSearchWord(e.target.value);
                         if (!e.target.value) {
                             props.onChanged('');
-                            // qp.unset('searchWord');
-                            // runQuery();
                         }
                     }}
                     onKeyDown={(e) => onKeyDown(e)}
