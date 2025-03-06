@@ -4,6 +4,7 @@ import QueryParams from "@/models/params/QueryParams";
 import { FileResource } from "@/models/base/FileResource";
 import { CuFileService } from "./CuFile.service";
 import { VoteOption } from "@/models/vote/VoteOption";
+import { VoteCollect } from "@/models/vote/VoteCollect";
 
 
 //////////
@@ -100,6 +101,25 @@ export default class VoteService {
         }
     }
 
+    async vote_collect(voteIdx: string): Promise<VoteCollect> {
+        const ftag = `vote_collect(${voteIdx}),`;
+        try {
+            const res = await ApiService.inst.reqVoteCmd('vote_collect', {
+                voteIdx: voteIdx,
+            });
+            // console.log(ftag, 'res=', res);
+            if (res.error) {
+                ApiService.inst.notifyError(res);
+                return;
+            }
+            if (res.result) {
+                return new VoteCollect(res.result);
+            }
+        } catch (err) {
+            console.log(ftag, "err: ", err);
+        }
+    }
+
     async vote_update(objectId: string, body: any): Promise<VoteModel> {
         const ftag = `vote_update(${objectId}),`;
         try {
@@ -141,6 +161,37 @@ export default class VoteService {
                 };
                 for (const item of res.result) {
                     const m = new VoteModel(item);
+                    ret.items.push(m);
+                }
+                ret.qp = new QueryParams(res.queryParams);
+                return ret;
+            }
+        } catch (err) {
+            console.log(ftag, "err: ", err);
+        }
+    }
+
+    async vote_items(qp: QueryParams): Promise<{
+        qp: QueryParams;
+        items: VoteModel[];
+    }> {
+        const ftag = `vote_items(),`;
+        try {
+            // console.log(ftag, 'qpBody=', qp.attrs);
+            const res = await ApiService.inst.reqVoteCmd('vote_items', { queryParams: qp.attrs },);
+            // console.log(ftag, 'res=', res);
+            // console.log(ftag, 'res=', res);
+            if (res.error) {
+                ApiService.inst.notifyError(res);
+                return;
+            }
+            if (res.result) {
+                const ret: any = {
+                    items: [],
+                };
+                for (const item of res.result) {
+                    const m = new VoteModel(item);
+                    // console.log(ftag, 'objectId=', m.objectId);
                     ret.items.push(m);
                 }
                 ret.qp = new QueryParams(res.queryParams);

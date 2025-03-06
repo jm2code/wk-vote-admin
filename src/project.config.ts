@@ -14,6 +14,7 @@ export default class ProjectConfig {
         clientKey: `${ProjectConfig.project}-${ProjectConfig.clientType}`,
         apiKey: '44HQGFWh2M',
         apiUrl: process.env.NEXT_PUBLIC_API_HOST || `https://vote.crazyupinc.com/vote`,
+        clientUrl: 'https://wk-vote-web.vercel.app',
         // apiUrl: `http://localhost:12419/vote`,
         // apiNext: `/api/web`,
         // wsServerUrl: `ws://192.168.1.104:12288`,

@@ -81,8 +81,11 @@ export const useVote = create<State & Actions>((set, get) => ({
         }
     },
     setValid: (key: string) => {
+        const ftag = `setValid(${key}),`;
+        
         const m = get().voteModel;
         const v = m.checkValid(key);
+        console.log(ftag, 'v=', v);
         const vv = _.clone(get().voteValid);
         vv[key] = v;
         set({ voteValid: vv });

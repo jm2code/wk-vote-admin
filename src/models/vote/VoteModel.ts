@@ -2,7 +2,7 @@ import DateUtil from "@/util/DateUtil";
 import { BaseModel, IBase } from "../base/BaseModel";
 import { FileResource, IFileResource } from "../base/FileResource";
 import { UserModel } from "../users/UserModel";
-import { AgeGroupKeys, IAgeGroup } from "./IAgeGroup";
+import { AgeGroupKeys, IAgeGroup, IJoinCountLimit } from "./IAgeGroup";
 import { VoteOption } from "./VoteOption";
 import _ from 'lodash';
 
@@ -75,7 +75,7 @@ export class VoteModel extends BaseModel {
     static readonly Placeholder = {
         title: '투표 제목을 입력해 주세요.',
         content: '투표 내용 작성을 완료해 주세요.',
-        tags: '연관 검색어를 3개 이상 입력해 주세요.',
+        tags: '연관 검색어를 입력해 주세요.',
         tsVoteStart: '투표 개시 일시를 입력해 주세요.',
         tsVoteEnd: '투표 마감 일시를 입력해 주세요.',
         voteEnd: '투표 마감',
@@ -98,7 +98,7 @@ export class VoteModel extends BaseModel {
     opt2: VoteOption = new VoteOption({
         label: '옵션2',
     });
-    joinCountLimit: IAgeGroup;
+    joinCountLimit: IJoinCountLimit;
     //////////
     constructor(
         public attrs: Partial<IVote> = {},
@@ -137,17 +137,28 @@ export class VoteModel extends BaseModel {
         attrs.hasJoinLimit ||= 'N';
 
         if (!this.joinCountLimit) {
-            this.joinCountLimit = {};
-            for (const key of AgeGroupKeys) {
-                this.joinCountLimit[key] = {
-                    male: 0,
-                    female: 0,
-                };
-            }
+            this.initJoinCountLimit();
         }
     }
 
     //////////
+
+    initJoinCountLimit() {
+        this.attrs.data ||= {};
+        this.attrs.data.joinCountLimit ||= {};
+
+        this.attrs.data.joinCountLimit.gender ||= {
+            male: 0,
+            female: 0,
+            total: 0,
+        };
+        this.attrs.data.joinCountLimit.age ||= {};
+        for (const key of AgeGroupKeys) {
+            this.attrs.data.joinCountLimit.age[key] = 0;
+        }
+        this.attrs.data.joinCountLimit.age.total ||= 0;
+    }
+
 
     get creatorPhoto(): string {
         if (this.creator?.photo) {
@@ -174,24 +185,38 @@ export class VoteModel extends BaseModel {
         switch (key) {
             case 'contentType': return this.hasContent();
             case 'joinCountLimit': {
+                const ve = this.validErr(key);
+                return !ve;
+            };
+        }
+    }
+
+
+    validErr(key: string): string {
+        switch (key) {
+            case 'joinCountLimit': {
                 if (this.attrs.hasJoinLimit === 'Y') {
-                    return this.joinCountTotal > 0;
+                    if (this.joinCountTotal === 0) {
+                        return '참여 인원을 지정해 주세요.';
+                    }
+                    const jc = this.attrs.data.joinCountLimit;
+                    if (jc.gender?.total > 0 && jc.age?.total > 0) {
+                        if (jc.gender?.total !== jc.age?.total) {
+                            return '성별과 연령대의 참여 인원이 일치하지 않습니다.';
+                        }
+                    }
                 }
-                return true;
+                return;
             };
         }
     }
 
     get joinCountTotal(): number {
-        if (!this.joinCountLimit) {
+        const jc = this.attrs.data.joinCountLimit;
+        if (!jc) {
             return 0;
         }
-        let ret = 0;
-        for (const key of AgeGroupKeys) {
-            ret += this.joinCountLimit[key].female;
-            ret += this.joinCountLimit[key].male;
-        }
-        return ret;
+        return Math.max(jc.gender?.total || 0, jc.age?.total || 0);
     }
 
     get viewCount(): number {
@@ -202,8 +227,13 @@ export class VoteModel extends BaseModel {
         if (!this.attrs.tsVoteStart) {
             return '';
         }
-        const tp = DateUtil.timePeriod((Date.now() - this.attrs.tsVoteStart) / 1000);
-        return `${tp}`;
+        const seconds = (Date.now() - this.attrs.tsVoteStart) / 1000;
+        const h = seconds / 3600;
+        if (h < 1) {
+            return '방금 전';
+        }
+        const tp = DateUtil.timePeriod(seconds);
+        return `${tp} 전`;
     }
 
     //////////

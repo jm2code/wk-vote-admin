@@ -31,7 +31,19 @@ export default class ApiService {
         }
     }
 
+    set backUrl(value: string) {
+        const key = `${ProjectConfig.inst.deriveQualifiedKey}-backUrl`;
+        if (typeof window !== "undefined") {
+            localStorage.setItem(key, value);
+        }
+    }
 
+    get backUrl(): string {
+        const key = `${ProjectConfig.inst.deriveQualifiedKey}-backUrl`;
+        if (typeof window !== "undefined") {
+            return localStorage.getItem(key);
+        }
+    }
 
     get apiUrl() {
         // let url = `${ProjectConfig.server_config.apiNext}`;

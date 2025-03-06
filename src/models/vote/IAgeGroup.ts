@@ -31,3 +31,19 @@ export const AgeGroupNames = {
     g60: '60대',
     g70: '70대 이상',
 }
+
+export interface IJoinCountLimit {
+    gender: {
+        male: number;
+        female: number;
+    };
+    age: {
+        g10: number;
+        g20: number;
+        g30: number;
+        g40: number;
+        g50: number;
+        g60: number;
+        g70: number;
+    };
+}

@@ -17,20 +17,8 @@ export default function Page() {
 
   const pageConfig = MenuConfig.Cfg.votes.children.detail;
   const {
-    isLoading,
     voteModel,
   } = useVote();
-
-  // const params = useParams();
-  // const voteIdx = Array.isArray(params.voteIdx) ? params.voteIdx[0] : params.voteIdx;
-
-  // React.useEffect(() => {
-  //   // console.log(TAG, 'fetchState=', fetchState);
-  //   reset();
-  //   vote_get(voteIdx);
-  // }, []);
-
-  // console.log(TAG, 'userModel=', userModel);
 
   return (
     <AdmLayout

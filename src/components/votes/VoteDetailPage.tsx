@@ -26,6 +26,7 @@ import { VoteVisibleEdit } from "./forms/VoteVisibleEdit";
 import { VoteCard } from "./list/VoteCard";
 import { VoteCardLoader } from "./list/VoteCardLoader";
 import { VoteDisplayOrderEdit } from "./forms/VoteDisplayOrderEdit";
+import ProjectConfig from "@/project.config";
 
 export const VoteDetailPage = () => {
   const TAG = 'VoteDetailPage:';
@@ -111,27 +112,27 @@ export const VoteDetailPage = () => {
 
       </Grid>
 
-      <Stack spacing={2}>
 
 
-        <Stack
-          style={{
-            display: 'flex',
-            flexDirection: 'row',
-            width: '100%',
-            justifyContent: 'flex-end',
-          }}
-        >
+      <Stack
+        spacing={2}
+        style={{
+          display: 'flex',
+          flexDirection: 'row',
+          width: '100%',
+          justifyContent: 'flex-end',
+        }}
+      >
+        <Stack spacing={2} direction="row">
+          <Link href={`${ProjectConfig.server_config.clientUrl}/client/votes/${voteModel.objectId}`}>
+            <Button
+              variant="outlined"
+              color="primary"
+            >
+              사용자 화면 보기
+            </Button>
+          </Link>
           <VoteRmButton />
-          {/* <LoadingButton
-            variant="outlined"
-            color="warning"
-            onClick={() => {
-            }}
-            style={{ width: '150px' }}
-          >
-            투표 삭제
-          </LoadingButton> */}
         </Stack>
       </Stack>
 

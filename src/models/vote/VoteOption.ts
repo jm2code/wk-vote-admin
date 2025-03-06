@@ -31,21 +31,24 @@ export class VoteOption {
     }
 
     hasContent(contentType): boolean {
-        if (contentType === VoteModel.ContentType.text) {
-            if (!this.attrs.contents) {
-                return false;
-            }
-            if (this.attrs.contents.length < 8) {
-                return false;
-            }
-            return true;
+        if (!this.attrs.title) {
+            return false;
         }
+        // if (contentType === VoteModel.ContentType.text) {
+        //     if (!this.attrs.contents) {
+        //         return false;
+        //     }
+        //     if (this.attrs.contents.length < 8) {
+        //         return false;
+        //     }
+        //     return true;
+        // }
         if (contentType === VoteModel.ContentType.photo) {
             if (!this.attrs.photo && !this.frPhoto) {
                 return false;
             }
-            return true;
         }
+        return true;
     }
 
     //////////

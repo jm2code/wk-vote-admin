@@ -9,6 +9,8 @@ import { ClLoader } from "@/components/spinner/ClLoader";
 import { VoteStart } from "./VoteStart";
 import { VoteModel } from "@/models/vote/VoteModel";
 import { VoteJoinCount } from "./VoteJoinCount";
+import { LimitAgeEdit } from "./LimitAgeEdit";
+import { LimitGenderEdit } from "./LimitGenderEdit";
 
 export const VoteJoinCountEdit = () => {
   const TAG = 'VoteJoinCountEdit:';
@@ -46,6 +48,13 @@ export const VoteJoinCountEdit = () => {
       <AccordionDetails>
 
         <Stack spacing={2}>
+          
+          {/* <Divider />
+          <LimitGenderEdit />
+          <Divider />
+          <LimitAgeEdit
+            onChanged={() => { }}
+          /> */}
           <VoteJoinCount editMode />
 
           <Stack
@@ -64,7 +73,7 @@ export const VoteJoinCountEdit = () => {
                 vote_update({
                   hasJoinLimit: voteModel.attrs.hasJoinLimit,
                   data: {
-                    joinCountLimit: voteModel.joinCountLimit,
+                    joinCountLimit: voteModel.attrs.data.joinCountLimit,
                   },
                 });
               }}
