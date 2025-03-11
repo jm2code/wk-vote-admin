@@ -101,6 +101,7 @@ export default class AuthService {
             if (typeof window !== "undefined") {
                 localStorage.removeItem(key)
             }
+            this.me = undefined;
             // this.access_token = res.access_token;
         } catch (err) {
             console.log(ftag, 'err=', err);

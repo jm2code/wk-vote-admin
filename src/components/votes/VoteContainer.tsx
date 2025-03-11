@@ -10,7 +10,10 @@ export const VoteContainer = (props: {
   increaseViewCount?: string;
 }) => {
   const TAG = 'VoteLayout:';
-  const { voteModel, isLoading, vote_get, setValue } = useVote();
+  const { voteModel, isLoading, vote_get, setValue,
+    collect,
+    vote_collect
+  } = useVote();
   const params = useParams();
 
   React.useEffect(() => {
@@ -29,6 +32,15 @@ export const VoteContainer = (props: {
       vote_get(voteIdx, props.increaseViewCount);
     }
   }, [voteIdx]);
+
+  React.useEffect(() => {
+    if (voteModel) {
+      // console.log('Loading vote:', voteIdx);
+      if (!collect) {
+        vote_collect();
+      }
+    }
+  }, [voteModel]);
 
   if (!voteModel && isLoading) {
     return <ClLoader />;

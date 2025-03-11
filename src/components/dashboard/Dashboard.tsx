@@ -36,7 +36,7 @@ export const Dashboard = () => {
         const ftag = `${TAG}summary_total_count(),`;
         try {
             const res = await ApiService.inst.reqSummaryCmd('summary_total_count');
-            console.log(ftag, { res });
+            // console.log(ftag, { res });
             if (res.result) {
                 set_totalCounts(res.result);
             }

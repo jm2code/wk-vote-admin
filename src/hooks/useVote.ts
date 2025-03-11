@@ -5,7 +5,7 @@ import { create } from 'zustand';
 import _ from 'lodash';
 import { VoteModel } from '@/models/vote/VoteModel';
 import VoteService from '@/service/VoteService';
-import { stat } from 'fs';
+import { VoteCollect } from '@/models/vote/VoteCollect';
 
 //////////
 type Actions = {
@@ -18,6 +18,7 @@ type Actions = {
     vote_get: (objectId: string, increaseViewCount?: string) => Promise<any>;
     vote_update: (changed: any) => Promise<any>;
     vote_delete: () => Promise<any>;
+    vote_collect: () => Promise<any>;
 }
 
 interface State {
@@ -29,6 +30,10 @@ interface State {
         contentType: boolean;
         joinCountLimit: boolean;
     },
+    collect: VoteCollect;
+    showChartTotal: boolean;
+    showChartGender: boolean;
+    showChartAge: boolean;
 }
 
 const initialState: State = {
@@ -40,6 +45,10 @@ const initialState: State = {
         contentType: false,
         joinCountLimit: true,
     },
+    collect: undefined,
+    showChartTotal: false,
+    showChartGender: false,
+    showChartAge: false,
 }
 //////////
 
@@ -55,6 +64,7 @@ export const useVote = create<State & Actions>((set, get) => ({
         return get()[key];
     },
     reset: () => {
+        // console.log('reset ===');
         set(initialState);
     },
     onChanged: (key: string, value: any) => {
@@ -85,7 +95,7 @@ export const useVote = create<State & Actions>((set, get) => ({
         
         const m = get().voteModel;
         const v = m.checkValid(key);
-        console.log(ftag, 'v=', v);
+        // console.log(ftag, 'v=', v);
         const vv = _.clone(get().voteValid);
         vv[key] = v;
         set({ voteValid: vv });
@@ -128,8 +138,12 @@ export const useVote = create<State & Actions>((set, get) => ({
     vote_get: async (objectId: string, increaseViewCount?: string) => {
         const ftag = `vote_get(),`;
         try {
-            set({ isLoading: true });
+            set({
+                isLoading: true,
+                collect: undefined,
+            });
             const res = await VoteService.inst.vote_get(objectId, increaseViewCount);
+            // console.log(ftag, '===');
             set({ isLoading: false });
             if (res) {
                 set({
@@ -159,6 +173,25 @@ export const useVote = create<State & Actions>((set, get) => ({
             console.log(ftag, 'err=', err);
         }
     },
-
+    vote_collect: async () => {
+        const ftag = `vote_collect(),`;
+        try {
+            const m = get().voteModel;
+            if (!m) {
+                return;
+            }
+            // set({ isLoading: true });
+            const res = await VoteService.inst.vote_collect(m.objectId);
+            // console.log(ftag, { res });
+            // set({ isLoading: false });
+            if (res) {
+                set({ collect: res });
+                // console.log(ftag, { res });
+                return res;
+            }
+        } catch (err) {
+            console.log(ftag, { err });
+        }
+    },
 }));
 //////////

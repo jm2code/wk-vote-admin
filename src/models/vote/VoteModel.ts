@@ -1,10 +1,11 @@
-import DateUtil from "@/util/DateUtil";
-import { BaseModel, IBase } from "../base/BaseModel";
-import { FileResource, IFileResource } from "../base/FileResource";
-import { UserModel } from "../users/UserModel";
-import { AgeGroupKeys, IAgeGroup, IJoinCountLimit } from "./IAgeGroup";
-import { VoteOption } from "./VoteOption";
+import DateUtil from '@/util/DateUtil';
+import { BaseModel, IBase } from '../base/BaseModel';
+import { FileResource, IFileResource } from '../base/FileResource';
+import { UserModel } from '../users/UserModel';
+import { AgeGroupKeys, IAgeGroup, IJoinCountLimit } from './IAgeGroup';
+import { VoteOption } from './VoteOption';
 import _ from 'lodash';
+import ProjectConfig from '@/project.config';
 
 export interface IVoteOpt extends IBase {
     photo?: IFileResource;
@@ -21,13 +22,17 @@ export interface IVote extends IBase {
     tags?: string[];
     tsVoteEnd?: number;
     tsVoteStart?: number;
-    tsVotedFirst?: number;
-    displayOrder?: number;
-    hasStartAt: 'Y' | 'N';
-    hasEndAt: 'Y' | 'N';
-    hasJoinLimit: 'Y' | 'N';
+    hasStartAt?: 'Y' | 'N';
+    hasEndAt?: 'Y' | 'N';
+    hasJoinLimit?: 'Y' | 'N';
     closedByUser?: 'Y' | 'N';
     visible?: 'Y' | 'N' | string;
+    state?: string;
+    tsClosed?: number;
+    tsVotedFirst?: number;
+    tsVotedLast?: number;
+    votedCount?: number;
+    displayOrder?: number;
     resultOpen?: 'directAt' | 'endAt' | string;
     contentType?: 'photo' | 'text' | string;
     joinType?: 'public' | 'linkOnly' | string;
@@ -37,7 +42,6 @@ export interface IVote extends IBase {
 }
 
 export class VoteModel extends BaseModel {
-
     static readonly ModelName = 'VoteModel';
 
     static readonly ContentType = {
@@ -66,10 +70,11 @@ export class VoteModel extends BaseModel {
         updatedTs: '수정일',
         resultOpen: '투표 결과 공개',
         passwd: '비밀번호',
-        visible: '목록에 공개',
+        visible: '투표 게시',
         votedCount: '투표 참여자',
         commentCount: '댓글수',
         displayOrder: '노출 우선순위',
+        joinCount: '투표 참여 상황',
     }
 
     static readonly Placeholder = {
@@ -87,8 +92,7 @@ export class VoteModel extends BaseModel {
         resultOpen: '투표 결과 공개',
         passwd: '비밀번호',
         visible: '투표 게시',
-    }
-
+    };
 
     //////////
     creator: UserModel;
@@ -143,6 +147,42 @@ export class VoteModel extends BaseModel {
 
     //////////
 
+    get votedByMe(): boolean {
+        return this.opt1.votedByMe === 'Y' || this.opt2.votedByMe === 'Y';
+    }
+
+    get isClosedState(): boolean {
+        return this.attrs.state === 'closed';
+    }
+
+    get share_description(): string {
+        const ret = `${this.opt1?.attrs?.title || this.opt1?.attrs?.text} vs ${this.opt2?.attrs?.title || this.opt2?.attrs?.text
+            } | 궁금한 선택, 망설이지 말고 투표로 결정!`;
+        return ret;
+    }
+
+    get share_url(): string {
+        return `${ProjectConfig.server_config.clientUrl}/client/votes/${this.objectId}`;
+    }
+
+    get share_imageUrls(): string[] {
+        const ret = [];
+        if (this.attrs.contentType === 'photo') {
+            if (this.opt1?.frPhoto?.fileUrl) {
+                ret.push(this.opt1.frPhoto.fileUrl);
+            }
+            if (this.opt2?.frPhoto?.fileUrl) {
+                ret.push(this.opt2.frPhoto.fileUrl);
+            }
+        }
+        if (ret.length === 0) {
+            ret.push(
+                `${ProjectConfig.server_config.clientUrl}/images/logo/voti-logo.png`
+            );
+        }
+        return ret;
+    }
+
     initJoinCountLimit() {
         this.attrs.data ||= {};
         this.attrs.data.joinCountLimit ||= {};
@@ -159,7 +199,6 @@ export class VoteModel extends BaseModel {
         this.attrs.data.joinCountLimit.age.total ||= 0;
     }
 
-
     get creatorPhoto(): string {
         if (this.creator?.photo) {
             return this.creator.photo.fileUrl;
@@ -175,7 +214,10 @@ export class VoteModel extends BaseModel {
         if (!this.attrs.contentType) {
             return false;
         }
-        if (this.opt1?.hasContent(this.attrs.contentType) && this.opt2?.hasContent(this.attrs.contentType)) {
+        if (
+            this.opt1?.hasContent(this.attrs.contentType) &&
+            this.opt2?.hasContent(this.attrs.contentType)
+        ) {
             return true;
         }
         return false;
@@ -183,14 +225,16 @@ export class VoteModel extends BaseModel {
 
     checkValid(key: string): boolean {
         switch (key) {
-            case 'contentType': return this.hasContent();
+            case 'contentType':
+                return this.hasContent();
             case 'joinCountLimit': {
-                const ve = this.validErr(key);
-                return !ve;
-            };
+                if (this.attrs.hasJoinLimit === 'Y') {
+                    return this.joinCountTotal > 0;
+                }
+                return true;
+            }
         }
     }
-
 
     validErr(key: string): string {
         switch (key) {
@@ -207,7 +251,7 @@ export class VoteModel extends BaseModel {
                     }
                 }
                 return;
-            };
+            }
         }
     }
 
@@ -245,17 +289,42 @@ export class VoteModel extends BaseModel {
                 return DateUtil.format(this.attrs.updatedTs, 'YYYY-MM-DD HH:mm');
             case 'contentType':
                 return VoteModel.ContentTypeName[this.attrs.contentType];
+            case 'hasStartAt':
             case 'voteStart': {
                 if (this.attrs.hasStartAt === 'Y') {
                     return DateUtil.format(this.attrs.tsVoteStart, 'YYYY-MM-DD HH:mm');
                 }
                 return '바로 개시';
             }
+            case 'hasEndAt':
             case 'voteEnd': {
                 if (this.attrs.hasEndAt === 'Y') {
                     return DateUtil.format(this.attrs.tsVoteEnd, 'YYYY-MM-DD HH:mm');
                 }
                 return '미설정';
+            }
+            case 'closedAt': {
+                if (this.attrs.tsClosed) {
+                    return DateUtil.format(this.attrs.tsClosed, 'YYYY-MM-DD HH:mm');
+                }
+                return '';
+            }
+            case 'voteFirstLastAt': {
+
+                if (this.attrs.tsVotedFirst || this.attrs.tsVotedLast) {
+                    let ret;
+                    if (this.attrs.tsVotedFirst) {
+                        ret = DateUtil.format(this.attrs.tsVotedFirst, 'YYYY-MM-DD HH:mm');
+                        ret += ' ~ ';
+                    }
+                    if (this.attrs.tsVotedLast) {
+                        if (!ret) {
+                            ret = ' ~ ';
+                        }
+                        ret += DateUtil.format(this.attrs.tsVotedLast, 'YYYY-MM-DD HH:mm');
+                    }
+                    return ret;
+                }
             }
             case 'joinCountLimit': {
                 if (this.attrs.hasJoinLimit === 'Y') {
@@ -266,13 +335,13 @@ export class VoteModel extends BaseModel {
             case 'joinType': {
                 return VoteModel.JoinTypeName[this.attrs.joinType];
             }
+            // case 'visible': {
+            //     if (this.attrs.visible === 'Y') {
+            //         return '투표 보기에 표시';
+            //     }
+            //     return '투표 보기에 표시 안함';
+            // }
             case 'visible': {
-                if (this.attrs.visible === 'Y') {
-                    return '투표 목록에 표시';
-                }
-                return '투표 목록에 표시 안함';
-            }
-            case 'listOpen': {
                 if (this.attrs.visible === 'Y') {
                     return '공개';
                 }

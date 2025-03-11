@@ -37,6 +37,9 @@ const initialState: State = {
 export const useMe = create<State & Actions>((set, get) => ({
     ...initialState,
     setValue: (key: string, value: any) => {
+        // console.log('~~~~~~~~~~~~~~~~~', {
+        //     key, value,
+        // });
         get()[key] = value;
         const d = {};
         d[key] = value;
@@ -46,6 +49,7 @@ export const useMe = create<State & Actions>((set, get) => ({
         return get()[key];
     },
     reset: () => {
+        // console.log('~~~~~~~~~~~~~~~~~');
         set(initialState);
     },
     sign_in: async (userId: string, passwd: string) => {
@@ -83,6 +87,7 @@ export const useMe = create<State & Actions>((set, get) => ({
     sign_out: async () => {
         const ftag = `sign_out(),`;
         try {
+            // console.log(ftag, '.....');
             set({ isLoading: true });
             await AuthService.inst.sign_out();
             set({

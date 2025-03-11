@@ -23,7 +23,7 @@ export const VotingGenderChart = () => {
         const ftag = `${TAG}loadItems(),`;
         try {
             const res = await ApiService.inst.reqSummaryCmd('summary_voting_gender');
-            console.log(ftag, { res });
+            // console.log(ftag, { res });
 
             if (res.result) {
                 const data = [];

@@ -45,6 +45,7 @@ export default class QueryParams extends BaseModel {
         'creatorIdx',
         'visible',
         'modelIdx',
+	'tag',
         'status',
     ];
 

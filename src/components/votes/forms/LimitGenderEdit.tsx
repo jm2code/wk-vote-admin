@@ -11,7 +11,7 @@ export const LimitGenderEdit = () => {
   const TAG = "LimitGenderEdit:";
   const { voteModel, setValid } = useVote();
 
-  console.log(TAG, { voteModel });
+  // console.log(TAG, { voteModel });
 
   const [values, set_values] = React.useState(
     voteModel.attrs.data.joinCountLimit?.gender || {

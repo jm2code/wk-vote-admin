@@ -1,21 +1,13 @@
-import { Accordion, AccordionDetails, AccordionSummary, Box, Button, Card, CardContent, Checkbox, Container, Divider, InputBase, Paper, Stack, Typography } from "@mui/material"
-import { useQueryParams } from "@/hooks/useQueryParams";
+import { Accordion, AccordionDetails, AccordionSummary, Alert, Box, Button, Card, CardContent, Checkbox, Container, Divider, InputBase, Paper, Slide, Stack, Typography } from "@mui/material"
 import React from "react";
-import { useUser } from "@/hooks/useUser";
 import { useSnackbar } from "@/provider/snackbar.provider";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import Grid from '@mui/material/Grid2';
 import { ClLoader } from "../spinner/ClLoader";
 import { useVote } from "@/hooks/useVote";
-import { VoteContentEdit } from "./forms/VoteContentEdit";
 import Link from "next/link";
 import { VoteTitleEdit } from "./forms/VoteTitleEdit";
-import { LoadingButton } from "@mui/lab";
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { VoteStart } from "./forms/VoteStart";
-import { VoteContentView } from "./forms/VoteContentView";
 import { VoteStartEdit } from "./forms/VoteStartEdit";
-import { VoteTags } from "./forms/VoteTags";
 import { VoteTagsEdit } from "./forms/VoteTagsEdit";
 import { VoteEndEdit } from "./forms/VoteEndEdit";
 import { VoteResultEdit } from "./forms/VoteResultEdit";
@@ -24,9 +16,9 @@ import { VoteJoinCountEdit } from "./forms/VoteJoinCountEdit";
 import { VoteRmButton } from "./forms/VoteRmButton";
 import { VoteVisibleEdit } from "./forms/VoteVisibleEdit";
 import { VoteCard } from "./list/VoteCard";
-import { VoteCardLoader } from "./list/VoteCardLoader";
 import { VoteDisplayOrderEdit } from "./forms/VoteDisplayOrderEdit";
 import ProjectConfig from "@/project.config";
+import { VoteJoinResult } from "./detail/VoteJoinResult";
 
 export const VoteDetailPage = () => {
   const TAG = 'VoteDetailPage:';
@@ -54,6 +46,12 @@ export const VoteDetailPage = () => {
 
   return (
     <Container maxWidth="lg">
+
+      <Slide direction="down" in={voteModel.attrs.state === 'closed'} timeout={1000} mountOnEnter unmountOnExit>
+        <Alert severity="warning">
+          투표가 {voteModel.getColumnValue('closedAt')}에 마감되었습니다.
+        </Alert>
+      </Slide>
 
       <Grid
         container
@@ -101,7 +99,10 @@ export const VoteDetailPage = () => {
               </CardContent>
             </Card>
 
-            <VoteDisplayOrderEdit />
+            <Stack>
+              <VoteDisplayOrderEdit />
+              <VoteJoinResult />
+            </Stack>
 
           </Stack>
 

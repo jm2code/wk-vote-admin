@@ -26,7 +26,7 @@ export const VoteTagsChart = () => {
         const ftag = `${TAG}loadItems(),`;
         try {
             const res = await ApiService.inst.reqSummaryCmd('summary_vote_tags');
-            console.log(ftag, { res });
+            // console.log(ftag, { res });
             if (res.result) {
                 // let items = res.result.filter((item: any) => item._id);
                 // items = items.sort((a: any, b: any) => {
