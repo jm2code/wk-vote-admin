@@ -37,10 +37,6 @@ export const UserListPage = () => {
 
     const columns = TableConfig.UserList;
 
-    if (userList.length === 0) {
-        <ListEmpty isLoading={isLoading} />
-    }
-
     const renderItem = (item: UserModel, index: number) => {
         return (
             <tr
@@ -71,6 +67,11 @@ export const UserListPage = () => {
             return <ClLoader />
         }
         // console.log(TAG, 'columns=', columns);
+
+        if (userList.length === 0) {
+            return <ListEmpty isLoading={isLoading} />
+        }
+
 
         return (
             <>

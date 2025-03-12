@@ -42,16 +42,13 @@ export const AccuseListPage = () => {
     const columns = [
         new ColumnHeader('reporter', AccuseModel.Label.reporter,),
         new ColumnHeader('reported', AccuseModel.Label.reported,),
-        new ColumnHeader('reason', AccuseModel.Label.reason, 'none'),
+        new ColumnHeader('reason', AccuseModel.Label.reason,),
         new ColumnHeader('status', AccuseModel.Label.status, 'none'),
         new ColumnHeader('createdTs', AccuseModel.Label.createdTs, 'order_desc'),
     ]
 
     // console.log(TAG, { accuseList });
 
-    if (accuseList.length === 0) {
-        <ListEmpty isLoading={isLoading} />
-    }
 
     const renderItem = (item: AccuseModel, index: number) => {
         return (
@@ -82,6 +79,9 @@ export const AccuseListPage = () => {
             return <ClLoader />
         }
         // console.log(TAG, 'columns=', columns);
+        if (accuseList.length === 0) {
+            return <ListEmpty isLoading={isLoading} />
+        }
 
         return (
             <>
