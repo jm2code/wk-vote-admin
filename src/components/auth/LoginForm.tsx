@@ -99,7 +99,7 @@ export const LoginForm = () => {
 
           <Box>
             <Typography variant="subtitle2" gutterBottom align="left">
-              아이디
+              아이디 - test
             </Typography>
             <TextField
               variant="outlined"
