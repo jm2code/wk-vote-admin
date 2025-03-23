@@ -4,7 +4,7 @@ export default class ProjectConfig {
 
     static readonly project = 'vote';
     static readonly clientType = 'admin';
-    static readonly stage = 'dev';
+    static readonly stage = 'prod';
     static readonly version = `${ProjectConfig.stage}-001-1126-1136`;
 
     static readonly server_config = {
@@ -13,7 +13,7 @@ export default class ProjectConfig {
         masterKey: 'Ftg7GAh4mp',
         clientKey: `${ProjectConfig.project}-${ProjectConfig.clientType}`,
         apiKey: '44HQGFWh2M',
-        apiUrl: process.env.NEXT_PUBLIC_API_HOST || `https://vote.crazyupinc.com/vote`,
+        apiUrl: process.env.NEXT_PUBLIC_API_HOST || `https://vote-api.crazyupinc.com/vote`,
         clientUrl: 'https://wk-vote-web.vercel.app',
         // apiUrl: `http://localhost:12419/vote`,
         // apiNext: `/api/web`,
